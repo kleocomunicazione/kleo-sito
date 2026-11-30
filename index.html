@@ -213,6 +213,7 @@ section[id]{scroll-margin-top:96px}
 .fmk{margin-top:16px}
 .fcard{margin:0 10px;border-radius:24px}
 }
+@media (hover:none),(max-width:760px){.stk{perspective:none}.fcard::before,.fcard::after{will-change:opacity}.fcard::before{box-shadow:0 -16px 36px -18px rgba(0,0,0,.38)}}
 @media (prefers-reduced-motion:reduce){.fcard{transform:none!important}.fcard::after,.fcard::before{display:none}}
 @media (max-width:1024px){.hdr{padding-left:32px!important;padding-right:32px!important;column-gap:16px}.hni{padding:0 12px 0 14px}.hni::before{left:2px}}
 @media (max-width:900px){
@@ -465,15 +466,20 @@ class Component extends DCLogic {
     const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const st = cards.map(() => ({ e: 1, p: 0, land: 96, top: 96 }));
     const cur = cards.map(() => ({ e: 1, p: 0 }));
+    // telefono: altezza schermo stabile (la barra del browser che compare e scompare non deve
+    // spostare le schede), niente inclinazione 3D e movimento che segue subito il dito
+    const touch = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
+    let vw = window.innerWidth, vh = window.innerHeight;
+    const last = cards.map(() => ({ t: null, d: null, s: null }));
     const layout = () => {
       const pos = this.hdr ? getComputedStyle(this.hdr).position : 'static';
       const hh = (pos === 'sticky' || pos === 'fixed') && this.hdr ? this.hdr.offsetHeight : 0;
-      const mob = window.innerWidth <= 760;
+      const mob = vw <= 760;
       const base = hh + (mob ? 10 : 16), step = mob ? 8 : 14;
       cards.forEach((c, i) => {
         const land = base + i * step, h = c.offsetHeight;
-        const fits = h <= window.innerHeight - land - 12;
-        st[i].land = land; st[i].top = fits ? land : window.innerHeight - h;
+        const fits = h <= vh - land - 12;
+        st[i].land = land; st[i].top = Math.round(fits ? land : vh - h);
         c.style.setProperty('--st', st[i].top + 'px');
         marks[i].style.scrollMarginTop = land + 'px';
       });
@@ -482,30 +488,42 @@ class Component extends DCLogic {
       cards.forEach((c, i) => {
         const nat = marks[i].getBoundingClientRect().top;
         const top = Math.max(nat, st[i].top);
-        st[i].e = i === 0 ? 1 : clamp(1 - (top - st[i].land) / Math.max(1, window.innerHeight - st[i].land));
+        st[i].e = i === 0 ? 1 : clamp(1 - (top - st[i].land) / Math.max(1, vh - st[i].land));
         if (top <= st[i].land + 2) { st[i].e = 1; cur[i].e = 1; }
       });
       cards.forEach((c, i) => { st[i].p = i < cards.length - 1 ? st[i + 1].e : 0; });
     };
     const paint = () => {
       let moving = false;
+      const flat = touch || vw <= 760;
       cards.forEach((c, i) => {
-        const k = reduce ? 1 : 0.16;
+        const k = reduce ? 1 : (flat ? 0.34 : 0.16);
         cur[i].e += (st[i].e - cur[i].e) * k; cur[i].p += (st[i].p - cur[i].p) * k;
         if (Math.abs(st[i].e - cur[i].e) > 0.0005 || Math.abs(st[i].p - cur[i].p) > 0.0005) moving = true;
         if (reduce) return;
         const e = easeOut(cur[i].e), p = easeInOut(cur[i].p);
-        const rot = (1 - e) * 6;
+        const rot = flat ? 0 : (1 - e) * 6;
         const sc = (0.97 + 0.03 * e) * (1 - 0.045 * p);
-        c.style.transform = (rot > 0.01 || sc < 0.9999) ? 'rotateX(' + rot.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')' : '';
-        c.style.setProperty('--dim', (p * 0.3).toFixed(3));
-        c.style.setProperty('--sh', i === 0 ? '0' : Math.min(1, cur[i].e * 1.4).toFixed(3));
+        const tf = flat
+          ? (sc < 0.9999 ? 'translate3d(0,0,0) scale(' + sc.toFixed(4) + ')' : '')
+          : ((rot > 0.01 || sc < 0.9999) ? 'rotateX(' + rot.toFixed(3) + 'deg) scale(' + sc.toFixed(4) + ')' : '');
+        const dm = (p * 0.3).toFixed(3), sh = i === 0 ? '0' : Math.min(1, cur[i].e * 1.4).toFixed(2);
+        // si scrive nello stile solo quando il valore cambia davvero
+        if (tf !== last[i].t) { c.style.transform = tf; last[i].t = tf; }
+        if (dm !== last[i].d) { c.style.setProperty('--dim', dm); last[i].d = dm; }
+        if (sh !== last[i].s) { c.style.setProperty('--sh', sh); last[i].s = sh; }
       });
       if (moving) this.stkRaf = requestAnimationFrame(paint); else this.stkRaf = 0;
     };
     const kick = () => { measure(); if (!this.stkRaf) this.stkRaf = requestAnimationFrame(paint); };
     this.onStk = kick;
     this.onStkR = () => { layout(); kick(); };
+    // finestra: sul telefono si ricalcola solo se cambia la larghezza (rotazione), non quando
+    // la barra degli indirizzi si apre o si chiude durante lo scorrimento
+    this.onWinR = () => {
+      if (touch && window.innerWidth === vw) { kick(); return; }
+      vw = window.innerWidth; vh = window.innerHeight; layout(); kick();
+    };
     // scorrimento morbido verso una sezione (link interni come «Contatti»)
     const glide = (y) => {
       if (reduce) { window.scrollTo(0, y); return; }
@@ -528,14 +546,14 @@ class Component extends DCLogic {
     };
     document.addEventListener('click', this.onHashClick);
     window.addEventListener('scroll', this.onStk, { passive: true });
-    window.addEventListener('resize', this.onStkR);
+    window.addEventListener('resize', this.onWinR);
     if ('ResizeObserver' in window) { this.stkRO = new ResizeObserver(this.onStkR); cards.forEach((c) => this.stkRO.observe(c)); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.onStkR);
     layout(); measure(); cards.forEach((c, i) => { cur[i].e = st[i].e; cur[i].p = st[i].p; }); kick();
   }
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onStk);
-    window.removeEventListener('resize', this.onStkR);
+    window.removeEventListener('resize', this.onWinR);
     if (this.stkRO) this.stkRO.disconnect();
     cancelAnimationFrame(this.stkRaf); cancelAnimationFrame(this.glideRaf);
     window.removeEventListener('wheel', this.cancelGlide); window.removeEventListener('touchstart', this.cancelGlide);
