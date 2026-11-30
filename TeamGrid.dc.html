@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleo — Griglia Team (dati del team)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Nohemi";src:url("assets/0da623bcce076ed45a09518acdae622c.woff2") format("woff2"),url("assets/31174d0261036412a022a5805544a926.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Nohemi";src:url("assets/888a88264178d87a891a56d6f9fd19ad.woff2") format("woff2"),url("assets/b2af7650a0952ea16f51c1fa7549bf6f.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/e2b6cb7849ef1579befc75edea180f03.woff2") format("woff2"),url("assets/d9207ed2b592ffbc1f40e9854778ba4d.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+body{margin:0}
+/* --- pagina Team: carte che si girano e svelano la bio --- */
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.fc{min-width:0;perspective:1800px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.fci{position:relative;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.fc:hover .fci{transform:rotateY(180deg)}}
+.fc.flip .fci,.fc:focus-visible .fci{transform:rotateY(180deg)}
+.fc:focus-visible .fci{box-shadow:0 0 0 3px #FCF7F4,0 0 0 6px #FE6F49;border-radius:24px}
+.ff,.fbk{position:absolute;inset:0;box-sizing:border-box;border-radius:24px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ff{display:flex;flex-direction:column;justify-content:space-between;padding:24px}
+.ff img{object-position:50% 22%}
+.fini{font-size:80px;line-height:.8;font-weight:700;letter-spacing:-0.05em}
+.fnh{margin:0 0 6px;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-0.02em}
+.ffold{position:absolute;top:0;right:0;width:56px;height:56px;border-bottom-left-radius:10px;transition:width .4s cubic-bezier(.2,.7,.2,1),height .4s cubic-bezier(.2,.7,.2,1)}
+.fc:hover .ffold,.fc:focus-visible .ffold{width:76px;height:76px}
+.fbk{transform:rotateY(180deg);display:flex;flex-direction:column;gap:16px;padding:24px}
+.fbh{display:flex;flex-direction:column;gap:6px;padding-bottom:14px;border-bottom:1.5px solid currentColor}
+.fbn{margin:0;font-size:22px;line-height:1.1;font-weight:600;letter-spacing:-0.015em}
+.fbr{margin:0;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;line-height:1.4}
+.fbio{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55;overflow:auto;min-height:0;scrollbar-width:thin}
+.fbio p{margin:0}
+/* tablet: due colonne; se le carte sono dispari l'ultima, della stessa misura, sta al centro */
+@media (min-width:641px){
+.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.fc:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
+}
+/* tutte le carte della stessa misura: ogni riga è alta quanto la carta più lunga */
+.fgrid{grid-auto-rows:1fr}
+.fc{scroll-margin-top:120px}
+/* contatti sul retro della carta */
+.fct{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.fct a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid currentColor;font-size:14px;font-weight:600;line-height:1.2;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;transition:background-color .25s,color .25s}
+.fct a:hover,.fct a:focus-visible{background:currentColor}
+.fct a:hover span,.fct a:focus-visible span,.fct a:hover svg,.fct a:focus-visible svg{filter:invert(1)}
+.fct svg{flex:none}
+@media (hover:none){.fc:not(.flip) .fbk a{pointer-events:none}}
+/* la carta si allunga se la bio è lunga: fronte e retro stanno nella stessa cella, mai testo tagliato */
+.fc{display:grid}
+.fci{display:grid;grid-template-columns:minmax(0,1fr);aspect-ratio:auto}
+.fci::before{content:"";grid-area:1/1;aspect-ratio:5/7}
+.ff,.fbk{position:relative;inset:auto;grid-area:1/1}
+.fbio{overflow:visible}
+/* desktop: tutte le carte orizzontali, due per riga */
+@media (min-width:1200px){
+.fci::before{aspect-ratio:auto;height:400px}
+.ff{padding:30px 32px}
+.fini{font-size:120px}
+.fnh{font-size:36px}
+.fbk{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:28px;row-gap:20px;align-items:start;padding:32px}
+.fct{grid-column:1/-1}
+.fbh{border-bottom:0;padding-bottom:0}
+.fbio{border-left:1.5px solid currentColor;padding-left:28px;box-sizing:border-box}
+}
+@keyframes fcup{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){.fc{animation:fcup linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@media (prefers-reduced-motion:reduce){.fc{animation:none!important}.fci{transition-duration:.01s}.ffold{transition:none}}
+.fc{padding:0!important;border-radius:0!important}
+/* QA mobile: bio un filo più compatta, così le carte restano proporzionate */
+@media (max-width:640px){.fbk{padding:20px!important;gap:12px!important}.fbio{font-size:14px;line-height:1.5;gap:8px}.fbh{padding-bottom:12px}}
+</style>
+</helmet>
+<sc-if value="{{showBio}}" hint-placeholder-val="{{false}}">
+<div class="fgrid" style="font-family:'Open Sauce One','Figtree',system-ui,sans-serif;color:#000000">
+  <sc-for list="{{team}}" as="m" hint-placeholder-count="7">
+    <article class="{{m.cls}}" id="{{m.slug}}" tabindex="0" onClick="{{m.tap}}" onKeyDown="{{m.key}}">
+      <div class="fci">
+        <div class="ff" style="background:{{m.bg}};color:{{m.ffg}}">
+          <sc-if value="{{m.hasPhoto}}" hint-placeholder-val="{{false}}">
+            <img src="{{m.photo}}" alt="{{m.name}}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <span aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65))"></span>
+          </sc-if>
+          <sc-if value="{{m.noPhoto}}" hint-placeholder-val="{{true}}">
+            <span class="d fini" aria-hidden="true" style="font-family:'Nohemi','Outfit',system-ui,sans-serif">{{m.initials}}</span>
+          </sc-if>
+          <span class="ffold" aria-hidden="true" style="background:linear-gradient(225deg,{{m.bbg}} 50%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 62%)"></span>
+          <div style="position:relative">
+            <h3 class="fnh" style="font-family:'Nohemi','Outfit',system-ui,sans-serif">{{m.name}}</h3>
+            <p style="margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.4">{{m.role}}</p>
+          </div>
+        </div>
+        <div class="fbk" style="background:{{m.bbg}};color:{{m.bfg}}">
+          <div class="fbh"><p class="fbn" style="font-family:'Nohemi','Outfit',system-ui,sans-serif">{{m.name}}</p><p class="fbr">{{m.role}}</p></div>
+          <div class="fbio"><sc-for list="{{m.bio}}" as="b" hint-placeholder-count="2"><p>{{b.t}}</p></sc-for></div>
+          <div class="fct">
+            <a href="mailto:{{m.email}}" onClick="{{m.stop}}" aria-label="Scrivi a {{m.name}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg><span>{{m.email}}</span></a>
+            <a href="{{m.li}}" target="_blank" rel="noopener" onClick="{{m.stop}}" aria-label="Profilo LinkedIn di {{m.name}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"></path></svg><span>LinkedIn</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </sc-for>
+</div>
+</sc-if>
+<sc-if value="{{compact}}" hint-placeholder-val="{{true}}">
+<div class="tgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-auto-rows:1fr;gap:40px 24px;font-family:'Open Sauce One','Figtree',system-ui,sans-serif;color:#000000">
+  <sc-for list="{{team}}" as="m" hint-placeholder-count="7">
+    <a href="/team#{{m.slug}}" class="tm" style="min-width:0;display:block;color:inherit" aria-label="{{m.name}}, {{m.role}}: vai al profilo nella pagina Team">
+      <div class="ph" style="position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:20px;background:{{m.bg}};color:{{m.fg}};display:flex;align-items:flex-end;padding:20px;box-sizing:border-box;margin-bottom:18px">
+        <sc-if value="{{m.hasPhoto}}" hint-placeholder-val="{{false}}">
+          <img src="{{m.photo}}" alt="{{m.name}}" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+        </sc-if>
+        <sc-if value="{{m.noPhoto}}" hint-placeholder-val="{{true}}">
+          <span class="d" style="font-family:'Nohemi','Outfit',system-ui,sans-serif;font-size:72px;line-height:.8;font-weight:700;letter-spacing:-0.05em">{{m.initials}}</span>
+        </sc-if>
+      </div>
+      <h3 class="d" style="margin:0 0 4px;font-family:'Nohemi','Outfit',system-ui,sans-serif;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-0.02em">{{m.name}}</h3>
+      <p style="margin:0;font-size:15px;line-height:1.4;color:#000000">{{m.role}}</p>
+    </a>
+  </sc-for>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showBio":{"editor":"boolean","default":false},"$preview":{"width":1344,"height":1000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // link diretto a una persona (es. Team.dc.html#lucrezia-fioretti): gira la sua carta e la porta in vista
+    const open = () => {
+      const id = decodeURIComponent((location.hash || '').slice(1));
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el || !el.classList.contains('fc')) return;
+      const i = Array.prototype.indexOf.call(document.querySelectorAll('.fc'), el);
+      if (i < 0) return;
+      this.setState({ open: i });
+      setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+    };
+    this.hashT = setTimeout(open, 350);
+    this.onHash = open;
+    window.addEventListener('hashchange', this.onHash);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.hashT);
+    window.removeEventListener('hashchange', this.onHash);
+  }
+  renderVals() {
+    // ================================================================
+    //  DATI DEL TEAM — unico punto di modifica.
+    //  Questa griglia è usata sia nella Home sia nella pagina Team.
+    //  Per ogni persona: nome, ruolo, foto e bio.
+    //  bio: elenco di paragrafi, mostrato solo nella pagina Team
+    //  (in Home la griglia resta compatta con nome e ruolo).
+    //  foto: lascia '' per mostrare le iniziali su un fondo colorato;
+    //  per la foto vera, carica l'immagine nel progetto e incolla qui
+    //  il suo indirizzo (es. '/_blob/…'). Formato consigliato 4:5
+    //  (es. 800×1000 px), soggetto centrato.
+    //  email: si genera da sola come nome.cognome@kleocomunicazione.it
+    //  (per un indirizzo diverso aggiungi  email: '…').
+    //  linkedin: indirizzo del profilo; se vuoto il pulsante porta a una
+    //  ricerca LinkedIn del nome, da sostituire con il profilo giusto.
+    //  L'ordine dell'elenco è l'ordine in pagina.
+    // ================================================================
+    const TEAM = [
+      { nome: 'Tiziano Cadoni',        ruolo: 'Founder',                            foto: '' , linkedin: 'https://www.linkedin.com/in/tiziano-cadoni-7ba643249/',
+        bio: ["Sono Tiziano, fondatore e coordinatore di Kleo. Mi sono laureato in Scienze Politiche e ho conseguito la laurea magistrale in Scienze delle Pubbliche Amministrazioni all’Università Roma Tre.", "Il mio lavoro è far sì che idee, persone e competenze diverse riescano a muoversi nella stessa direzione: guido la strategia e l’operatività dei progetti e delle attività.", "Ho guidato la comunicazione e il marketing di realtà pubbliche e private, dalla sanità alla ricerca, e lavorato a campagne internazionali sui social. Mi occupo soprattutto di comunicazione politica e territoriale, di campagne elettorali e di tutto ciò che mette in relazione organizzazioni, amministrazioni e comunità."] },
+      { nome: 'Lucrezia Fioretti',     ruolo: 'Ufficio stampa & PR',                foto: '' , linkedin: 'https://www.linkedin.com/in/lucrezia-fioretti/',
+        bio: ["Radici umbre, ma rami che si intrecciano tra Assisi, Roma e Bruxelles.", "Mi sono laureata con lode in Comunicazione internazionale, interculturale e pubblicitaria e in Global Security Policies, e mi sono specializzata con un master in Leadership for International Relations.", "Ho lavorato come giornalista e nell’ufficio stampa del Parlamento europeo, per l’istituzione e per un gruppo politico, e ho curato l’ufficio stampa di campagne elettorali locali ed europee.", "In Kleo mi occupo di far fiorire le parole: notizie, campagne ed eventi, perché le tue idee arrivino dove possono essere ascoltate e capite."] },
+      { nome: 'Francesco Pannone',     ruolo: 'Comunicazione politica & advocacy',  foto: '' , linkedin: 'https://www.linkedin.com/in/francesco-pannone-952856241/',
+        bio: ["Sono Strategy Advisor, lavoro tra comunicazione politica e istituzionale, analisi delle politiche pubbliche e relazioni con stakeholder e istituzioni. Aiuto organizzazioni e progetti a definire strategie, posizionamento, messaggi e linee di intervento.", "Mi sono laureato in Scienze Politiche e Relazioni Internazionali e specializzato in Strategie culturali per la cooperazione e lo sviluppo all’Università Roma Tre, con una formazione in geopolitica e analisi strategica alla scuola di Limes.", "Ho maturato esperienza diretta nelle istituzioni, dall’amministrazione locale al Parlamento europeo, dove ho lavorato come assistente parlamentare accreditato. Oggi seguo a Bruxelles, come policy advisor, le politiche europee e nazionali.", "Da qui nasce la mia attenzione per temi europei, public affairs e la costruzione di relazioni tra organizzazioni, decisori pubblici e territori."] },
+      { nome: 'Alessandro Nardecchia', ruolo: 'Web design & contenuti digitali',    foto: '' , linkedin: 'https://www.linkedin.com/in/alessandro-nardecchia-28203028b/',
+        bio: ["Dalle immagini allo sviluppo, sono Alessandro e porto nei progetti di Kleo uno sguardo creativo insieme a competenze tecniche.", "Videomaker e fotografo, ho esperienza nella comunicazione di eventi, sport, aziende e realtà del territorio, con una formazione specifica in social media management e Instagram marketing.", "Affianco a queste competenze quelle di web design e sviluppo: realizzo siti e gestionali su misura, anche con sistemi di prenotazione online, e seguo le campagne pubblicitarie sul web.", "Ho avviato e gestito un’attività in proprio e conosco da vicino preventivi, ordini e rapporti con clienti e fornitori: so cosa serve a un’impresa, non solo alla sua immagine."] },
+      { nome: 'Giulia Violini',        ruolo: 'Graphic design & brand identity',    foto: '' , linkedin: 'https://www.linkedin.com/in/giulia-v-27b0a016b/',
+        bio: ["In Kleo mi occupo di graphic design e comunicazione visiva: prendo idee e contenuti e li trasformo nella forma giusta per raccontarli.", "Mi sono laureata in Design all’Accademia di Belle Arti di Perugia, dove mi sono specializzata in Brand Design Territoriale, e lavoro come graphic designer dal 2019.", "Dall’identità visiva alle campagne, dai materiali editoriali ai contenuti digitali, curo la progettazione grafica dei progetti dell’agenzia, con un metodo che parte dall’ascolto e dall’analisi del contesto.", "Il mio lavoro è trovare il punto d’incontro tra estetica, chiarezza e funzionalità, costruendo immagini che non siano solo belle, ma che abbiano qualcosa da dire."] },
+      { nome: 'Lorenza Liguori',       ruolo: 'Account & business development',     foto: '' , linkedin: 'https://www.linkedin.com/in/lorenza-liguori-1203271b6/',
+        bio: ["In Kleo mi occupo di relazioni e sviluppo commerciale: ascolto le esigenze, costruisco nuove opportunità e seguo le trattative, dal primo incontro alla definizione del progetto.", "Ho conseguito la laurea magistrale in International Studies all’Università Roma Tre e ho maturato esperienza commerciale in aziende attive anche sui mercati esteri, in ambito istituzionale presso un consolato italiano all’estero e nella gestione di eventi.", "Curo preventivi, acquisizione e gestione dei clienti, mantenendo sempre il focus sulle tue idee e necessità. Il mio obiettivo è creare relazioni solide e trasformare le buone conversazioni in collaborazioni che funzionano."] },
+      { nome: 'Salvatore Bruno',       ruolo: 'Amministrazione & operations',       foto: '' , linkedin: 'https://www.linkedin.com/in/salvatore-bruno-2010501x/',
+        bio: ["Sono Salvatore, ma per tutti sono Totò.", "Mi sono laureato in Relazioni internazionali all’Università Roma Tre, dove ho conseguito anche due lauree magistrali, in Studi internazionali e in Development Economics.", "Mi occupo della parte amministrativa e del back office, dalla documentazione alle pratiche, fino al controllo dei passaggi che tengono in piedi un progetto, con esperienza nella gestione di flussi documentali, agende e scadenze.", "Seguo anche le relazioni con partner istituzionali e l’organizzazione degli eventi, occupandomi di tutto ciò che richiede precisione, metodo e affidabilità.", "Se c’è qualcosa da controllare, sistemare o far quadrare, probabilmente passa dalla mia scrivania."] }
+    ];
+    // Colori di fondo delle schede senza foto (palette Kleo, a rotazione)
+    const palette = [
+      { bg: '#FE6F49', fg: '#000000' }, { bg: '#000000', fg: '#FCF7F4' }, { bg: '#FFD2C8', fg: '#000000' }
+    ];
+    const slug = (n) => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const team = TEAM.map((p, i) => ({
+      name: p.nome, role: p.ruolo, photo: p.foto,
+      slug: slug(p.nome),
+      email: p.email || slug(p.nome).replace('-', '.') + '@kleocomunicazione.it',
+      li: p.linkedin || 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(p.nome + ' Kleo'),
+      bio: (p.bio || []).map((x) => ({ t: x })),
+      hasPhoto: !!p.foto, noPhoto: !p.foto,
+      initials: p.nome.split(' ').map((w) => w[0]).join(''),
+      bg: p.foto ? '#000000' : palette[i % palette.length].bg,
+      fg: palette[i % palette.length].fg
+    }));
+    const showBio = this.props.showBio === true || this.props.showBio === 'true';
+    // pagina Team: la carta si gira al passaggio del mouse; su touch con un tocco, da tastiera con Invio
+    const open = this.state && typeof this.state.open === 'number' ? this.state.open : -1;
+    const flip = (i) => this.setState({ open: open === i ? -1 : i });
+    const cards = team.map((m, i) => Object.assign({}, m, {
+      cls: 'fc' + (open === i ? ' flip' : ''),
+      ffg: m.hasPhoto ? '#FCF7F4' : m.fg,
+      bbg: m.bg === '#000000' && !m.hasPhoto ? '#FE6F49' : '#000000',
+      bfg: m.bg === '#000000' && !m.hasPhoto ? '#000000' : '#FCF7F4',
+      tap: () => { if (window.matchMedia && window.matchMedia('(hover: none)').matches) flip(i); },
+      stop: (e) => { e.stopPropagation(); },
+      key: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(i); } }
+    }));
+    return { team: showBio ? cards : team, showBio, compact: !showBio };
+  }
+}
+</script>
+</body>
+</html>

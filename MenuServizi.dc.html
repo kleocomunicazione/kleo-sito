@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleo — Menu Servizi (componente)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+.msv{position:static}
+.msv>summary{list-style:none;cursor:pointer;gap:8px;-webkit-user-select:none;user-select:none}
+.msv>summary::-webkit-details-marker{display:none}
+.msv>summary::marker{content:""}
+.msv>summary:focus-visible{outline:2px solid #FE6F49;outline-offset:2px}
+.mchev{flex:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.msv[open]>summary .mchev{transform:rotate(180deg)}
+.msv[open]>summary.hni{color:#FE6F49}
+.msv[open]>summary.hni::before{transform:scale(1)}
+.msp{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:min(540px,calc(100vw - 40px));box-sizing:border-box;padding:6px 10px 10px;background:#000000;color:#FCF7F4;border-radius:0 0 24px 24px;box-shadow:0 24px 40px -28px rgba(0,0,0,.55);z-index:80;animation:msp-in .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes msp-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+.msg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.msi{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:#FCF7F4;font-size:15px;font-weight:500;line-height:1.25;transition:background-color .3s cubic-bezier(.2,.7,.2,1)}
+.msi:hover,.msi:focus-visible{background:rgba(252,247,244,.12);opacity:1}
+.msi:focus-visible,.msall:focus-visible{outline:2px solid #FE6F49;outline-offset:-2px}
+.msall{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:12px 14px 8px;border-top:1px solid rgba(252,247,244,.18);color:#FE6F49;font-size:14px;font-weight:600}
+.msall:hover{opacity:1}
+.msall svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.msall:hover svg{transform:translateX(6px)}
+@media (max-width:900px){
+.hnav>.sc-host{flex:0 1 auto;display:flex}
+.msv{display:flex}
+.msv>summary{gap:4px}
+.msp{left:0;right:0;width:auto;top:100%;transform:none;padding:6px 14px 14px;animation-name:msp-in-m}
+@keyframes msp-in-m{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.msg{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.msp{animation:none}}
+</style>
+</helmet>
+<details class="msv" ref="{{dRef}}">
+  <summary class="{{sumCls}}">Servizi<svg class="mchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></summary>
+  <div class="msp">
+    <div class="msg">
+      <sc-for list="{{servizi}}" as="s" hint-placeholder-count="6">
+        <a href="{{s.pagina}}" class="msi"><dc-import name="IconaServizio" slug="{{s.slug}}" size="18" color="#FE6F49" hint-size="18px,18px"></dc-import><span style="min-width:0">{{s.nome}}</span></a>
+      </sc-for>
+    </div>
+    <a href="/servizi" class="msall">Tutti i servizi<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+</details>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"boolean","default":false},"$preview":{"width":820,"height":400}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // chiude il menu cliccando fuori o con il tasto Esc
+    this.onDoc = (e) => { const d = this.det; if (d && d.open && !d.contains(e.target)) d.open = false; };
+    this.onKey = (e) => {
+      if (e.key !== 'Escape' || !this.det || !this.det.open) return;
+      this.det.open = false;
+      const s = this.det.querySelector('summary'); if (s) s.focus();
+    };
+    document.addEventListener('click', this.onDoc);
+    document.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('click', this.onDoc);
+    document.removeEventListener('keydown', this.onKey);
+  }
+  renderVals() {
+    // Voci del menu a tendina "Servizi" (uguale in tutte le pagine).
+    const SERVIZI = [
+      { slug: 'politica', nome: 'Comunicazione politica & istituzionale', pagina: '/comunicazione-politica' },
+      { slug: 'digitale', nome: 'Comunicazione digitale & social media', pagina: '/social-media' },
+      { slug: 'ufficio-stampa', nome: 'Ufficio stampa & PR', pagina: '/ufficio-stampa' },
+      { slug: 'branding', nome: 'Branding', pagina: '/branding' },
+      { slug: 'web-design', nome: 'Web design', pagina: '/web-design' },
+      { slug: 'graphic-design', nome: 'Graphic design', pagina: '/graphic-design' }
+    ];
+    const active = this.props.active === true || this.props.active === 'true';
+    return {
+      dRef: (el) => { this.det = el; },
+      sumCls: 'hni' + (active ? ' on' : ''),
+      servizi: SERVIZI.map((s, i) => ({ n: String(i + 1).padStart(2, '0'), slug: s.slug, nome: s.nome, pagina: s.pagina }))
+    };
+  }
+}
+</script>
+</body>
+</html>

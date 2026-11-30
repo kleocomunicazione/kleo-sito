@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleo — Pagina servizio (modello)</title>
+<meta name="description" content="Modello delle pagine dei servizi di Kleo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Kleo">
+<meta property="og:title" content="Kleo — Pagina servizio (modello)">
+<meta property="og:description" content="Modello delle pagine dei servizi di Kleo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/6dbc6964694d225c957b8e77a4dbf9b6.svg" type="image/svg+xml">
+<link rel="icon" href="assets/de72170229085ce2af6c025ded543655.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/a7d2d2ccd025f0a7465d5a36b9e33e97.png">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Nohemi";src:url("assets/ac93ccc2b806ad4f1790335a56fb5dd9.woff2") format("woff2"),url("assets/ddd51470b77a470c12fb429a28eb6c8a.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Nohemi";src:url("assets/8101670b97daeb389e481c6ed64eba6f.woff2") format("woff2"),url("assets/124ce097137cae6c978ab7b23bdbb052.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Nohemi";src:url("assets/0da623bcce076ed45a09518acdae622c.woff2") format("woff2"),url("assets/31174d0261036412a022a5805544a926.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Nohemi";src:url("assets/888a88264178d87a891a56d6f9fd19ad.woff2") format("woff2"),url("assets/b2af7650a0952ea16f51c1fa7549bf6f.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/e2b6cb7849ef1579befc75edea180f03.woff2") format("woff2"),url("assets/d9207ed2b592ffbc1f40e9854778ba4d.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/dcb37d2987a6713e36057812d0d4920a.woff2") format("woff2"),url("assets/710f393251fd353c6da81007863c4d6d.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/3dcee14e8228821ebb4a7ab4d99a2caa.woff2") format("woff2"),url("assets/479b529eaebdb74f99ca69cfd4133f0a.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/2007cf08d6c6ddabc838e948146a8eec.woff2") format("woff2"),url("assets/884bd174be07f22b4568a702536e32c3.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+body{margin:0;background:#FCF7F4;color:#000000;font-family:"Open Sauce One","Open Sauce","Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.d{font-family:"Nohemi","Outfit","Figtree",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.7}
+.f input,.f textarea{width:100%;box-sizing:border-box;background:transparent;border:0;border-bottom:1.5px solid #000000;padding:12px 0 14px;font:inherit;font-size:18px;color:#000000;outline:none;border-radius:0}
+.f input:focus,.f textarea:focus{border-bottom-color:#FE6F49;border-bottom-width:3px}
+.f label{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.nl{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.7,.2,1)}
+.nl:hover{background-size:100% 2px;opacity:1}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.btn:hover{transform:translateY(-3px);opacity:1}
+.btn svg,#progetti>a svg{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.btn:hover svg,#progetti>a:hover svg{transform:translateX(6px)}
+.row{transition:background-color .35s cubic-bezier(.2,.7,.2,1)}
+.row>span{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.row:hover{background:#FFD2C8;opacity:1}
+.row:hover>span:not(:nth-child(3)),.row.tap>span:not(:nth-child(3)){transform:translateX(24px)}
+.row:hover>span:nth-child(3),.row.tap>span:nth-child(3){transform:translateX(10px)}
+.row svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.row:hover svg{transform:translateX(-14px)}
+#progetti article{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+#progetti article:hover{transform:translateY(-8px)}
+.tm .ph{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-radius .5s}
+.tm:hover .ph{transform:rotate(-2deg) scale(1.03);border-radius:64px 20px 64px 20px}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marq{display:flex;width:max-content;animation:marq 30s linear infinite;will-change:transform}
+.marq:hover{animation-play-state:paused}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.in{animation:up .9s cubic-bezier(.2,.7,.2,1) backwards}
+.in2{animation-delay:.15s}
+.in3{animation-delay:.3s}
+@keyframes hl{to{background-size:100% 38%}}
+.hl{background:linear-gradient(var(--ac),var(--ac)) 0 88%/0% 38% no-repeat;animation:hl 1.1s .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+.ball{animation:bob 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.roll{transform-origin:200px 190px;animation:spin 60s linear infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+.thread{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.4s .6s ease forwards}
+@supports (animation-timeline:view()){section h2,.sh,#progetti article,.tm,.row,#contatti form{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% entry 50%}}
+@media (prefers-reduced-motion:reduce){.marq,.ball,.roll,.in,.thread,.hl,section h2,.sh,#progetti article,.tm,.row,#contatti form{animation:none!important}.thread{stroke-dashoffset:0}.hl{background-size:100% 38%}}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.7,.2,1),color .35s}
+.btn::before{content:"";position:absolute;left:50%;top:100%;width:170%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);transition:transform .55s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover::before{transform:translate(-50%,-50%) scale(1)}
+.btn.dk::before{background:var(--ac)}
+.btn.dk:hover{color:#000000!important}
+.btn.lt::before{background:#000000}
+.btn.lt:hover{color:#FCF7F4!important}
+.btn svg{stroke:currentColor}
+.fw{position:relative;display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:top;margin-right:.26em;line-height:1.15}
+.fw .l2{position:absolute;left:0;top:0;right:0}
+.ch{display:inline-block;transition:transform .25s ease-in-out}
+.l2 .ch{transform:translateY(100%)}
+.row:hover .l1 .ch{transform:translateY(-100%)}
+.row:hover .l2 .ch{transform:none}
+
+.rd{stroke-dasharray:1;stroke-dashoffset:1.01}
+.rd0{animation:rd0 12s ease-in-out infinite}.rd1{animation:rd1 12s ease-in-out infinite}.rd2{animation:rd2 12s ease-in-out infinite}.rd3{animation:rd3 12s ease-in-out infinite}
+.rd4{animation:rd4 12s ease-in-out infinite}.rd5{animation:rd5 12s ease-in-out infinite}.rd6{animation:rd6 12s ease-in-out infinite}.rd7{animation:rd7 12s ease-in-out infinite}
+@keyframes rd0{0%,2.5%{stroke-dashoffset:1.01}22.5%,100%{stroke-dashoffset:0}}
+@keyframes rd1{0%,5.7%{stroke-dashoffset:1.01}25.7%,100%{stroke-dashoffset:0}}
+@keyframes rd2{0%,8.8%{stroke-dashoffset:1.01}28.8%,100%{stroke-dashoffset:0}}
+@keyframes rd3{0%,12%{stroke-dashoffset:1.01}32%,100%{stroke-dashoffset:0}}
+@keyframes rd4{0%,15.2%{stroke-dashoffset:1.01}35.2%,100%{stroke-dashoffset:0}}
+@keyframes rd5{0%,18.3%{stroke-dashoffset:1.01}38.3%,100%{stroke-dashoffset:0}}
+@keyframes rd6{0%,21.5%{stroke-dashoffset:1.01}41.5%,100%{stroke-dashoffset:0}}
+@keyframes rd7{0%,24.7%{stroke-dashoffset:1.01}44.7%,100%{stroke-dashoffset:0}}
+.tangle{transform-origin:200px 210px;animation:tcl 12s ease-in-out infinite}
+@keyframes tcl{0%,70%{transform:scale(1) rotate(0deg);opacity:1}79%{transform:scale(.03) rotate(140deg);opacity:1}79.5%,99.9%{transform:scale(.03) rotate(140deg);opacity:0}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.pdot{transform-origin:200px 210px;animation:pd 12s ease infinite}
+@keyframes pd{0%,76%{transform:scale(0)}82%{transform:scale(1.18)}86%{transform:scale(1)}95%{transform:scale(1)}99%,100%{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.tangle,.pdot,.rd{animation:none!important}.rd{stroke-dashoffset:0}.pdot{transform:scale(0)}}
+.w{display:inline-block;background:linear-gradient(var(--ac),var(--ac)) 0 90%/0% 36% no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
+.w:hover{background-size:100% 36%;transform:translateY(-4px) rotate(-1.5deg)}
+.about h2::after{content:"";display:block;height:2px;background:#000000;width:84px;margin-top:12px;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.about:hover h2::after{transform:none}
+.sec{transition:color .5s}
+.about:hover .sec{color:#000000!important}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
+.cur.vis{opacity:1}
+.dot{display:block;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ac);border:2px solid #FCF7F4;box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.cur.hot .dot{transform:scale(2.2);opacity:.6}
+@media (hover:none){.cur{display:none}}
+@media (max-width:640px){
+header,section,footer{padding-left:20px!important;padding-right:20px!important}
+section[aria-label="Aree di lavoro"]{padding-left:0!important;padding-right:0!important}
+header svg[aria-label^="Kleo"]{height:30px!important}
+article,.pnl{padding:24px!important;border-radius:20px!important}
+.btn{font-size:16px!important}
+footer{padding-top:56px!important}
+}
+@media (max-width:640px){
+article img{min-height:260px!important}
+}
+
+@media (max-width:900px){.rvg{grid-template-columns:minmax(0,1fr)!important}.rv img{height:auto!important}}
+@media (max-width:640px){.rv{gap:28px!important}}
+/* --- header (barra nera a tutta larghezza) --- */
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:32px;padding:14px 48px;background:#000000;color:#FCF7F4;transition:box-shadow .35s cubic-bezier(.2,.7,.2,1)}
+.hdr.sc{box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.hlogo{justify-self:start;display:flex;align-items:center;min-height:44px;color:#FCF7F4}
+.hdr .hnav{display:flex;align-items:center;gap:4px}
+.hni{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px 0 18px;color:#FCF7F4;font-size:15px;font-weight:500;letter-spacing:.01em;white-space:nowrap;transition:color .3s cubic-bezier(.2,.7,.2,1)}
+.hni::before{content:"";position:absolute;left:4px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#FE6F49;transform:scale(0);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hni:hover{opacity:1;color:#FE6F49}
+.hni:hover::before,.hni.on::before{transform:scale(1)}
+.hni.on{color:#FCF7F4}
+.hdr .hcta{justify-self:end}
+.hdr .hcta::before{background:#FCF7F4}
+.hdr .hcta:hover{color:#000000!important;opacity:1}
+.hdr a:focus-visible,.hdr summary:focus-visible{outline:2px solid #FE6F49;outline-offset:3px;border-radius:8px}
+section[id]{scroll-margin-top:96px}
+@media (max-width:1024px){.hdr{padding-left:32px!important;padding-right:32px!important;column-gap:16px}.hni{padding:0 12px 0 14px}.hni::before{left:2px}}
+@media (max-width:900px){
+.hdr{position:relative!important;grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:14px 20px 8px!important}
+.hdr .hnav{grid-column:1/-1;order:3;justify-content:space-between;gap:0;margin:0 -8px}
+.hni{flex:0 1 auto;justify-content:center;padding:0 8px;font-size:14px}
+.hni::before{display:none}
+.hni.on{color:#FE6F49}
+.hcta{padding:10px 16px 10px 18px!important;font-size:15px!important}
+}
+
+/* --- servizi --- */
+.ast{display:block;flex:none;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.svi h2 a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .3s cubic-bezier(.2,.7,.2,1)}
+.svi:hover h2 a{background-size:100% 2px;opacity:1}
+@supports (animation-timeline:view()){.svi,.voce{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% entry 50%}}
+@media (prefers-reduced-motion:reduce){.svi,.voce{animation:none!important}}
+@media (max-width:900px){.sintro{position:static!important}.vgrid{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:640px){
+.shero{padding:28px 24px 32px!important;min-height:0!important;gap:40px!important;border-radius:20px!important}
+.shero .isv{width:64px!important;height:64px!important}
+.svi{grid-template-columns:32px minmax(0,1fr)!important;column-gap:14px!important}
+.svi .isv{width:28px!important;height:28px!important}
+.svi,.voce{border-radius:0!important;padding:28px 0 36px!important}
+}
+
+.pl-prove{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.pl-case{background:#000000;color:#FCF7F4;border-radius:32px;padding:56px;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-end}
+.pl-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1 1 460px;min-width:0}
+.pl-stats p{margin:0}
+.pl-nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--ac)}
+.pl-nm:hover{text-decoration-color:#000000;opacity:1}
+.pl-pers{display:flex;flex-direction:column;gap:6px;padding-top:20px;border-top:1.5px solid #000000}
+@media (max-width:900px){.pl-prove{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pl-case{padding:32px 24px!important;border-radius:20px!important}.pl-stats{grid-template-columns:minmax(0,1fr);gap:18px}}
+/* --- comunicazione politica: sezioni dedicate --- */
+.pl-lbl{margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pl-h2{margin:0;font-size:clamp(44px,6vw,88px);line-height:.95;font-weight:600;letter-spacing:-0.04em}
+.pl-words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pl-word{border-radius:28px;padding:36px 36px 40px;display:flex;flex-direction:column;gap:20px;min-height:400px;box-sizing:border-box;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pl-word:hover{transform:translateY(-8px)}
+.pl-word .gk{font-family:"Nohemi","Outfit",system-ui,sans-serif;font-size:clamp(44px,4.6vw,68px);line-height:1;font-weight:600;letter-spacing:-0.035em;margin:0}
+.pl-word .gr{margin:0;font-size:18px;font-style:italic}
+.pl-word .kl{margin:auto 0 0;padding-top:20px;border-top:1.5px solid currentColor;font-family:"Nohemi","Outfit",system-ui,sans-serif;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-0.015em}
+/* racconto in tre tempi: una linea tratteggiata e un pallino che scorre (inizio, centro, fine) mentre si scende */
+.pl-tempi{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding-top:40px}
+.pl-line{position:absolute;left:0;right:0;top:0;border-top:1.5px dashed #000000}
+.pl-dot{position:absolute;top:-7px;left:calc(var(--p,0) * (100% - 15px));width:15px;height:15px;border-radius:50%;background:var(--ac);transition:left .6s cubic-bezier(.2,.7,.2,1),top .6s cubic-bezier(.2,.7,.2,1)}
+.pl-tempo{position:relative;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
+.pl-tempi.js .pl-tempo{opacity:.5}
+.pl-tempi.js .pl-tempo.on{opacity:1}
+.pl-tempo:nth-of-type(2){text-align:center}
+.pl-tempo:nth-of-type(3){text-align:right}
+@media (max-width:900px){
+.pl-tempi{padding:0 0 0 40px;gap:40px}
+.pl-line{left:7px;right:auto;top:8px;bottom:8px;border-top:0;border-left:1.5px dashed #000000}
+.pl-dot{left:0;top:calc(var(--p,0) * (100% - 15px))}
+.pl-tempo:nth-of-type(2),.pl-tempo:nth-of-type(3){text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.pl-dot,.pl-tempo{transition:none}}
+.pl-aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pl-audc{border:1.5px solid #000000;border-radius:28px;padding:40px 40px 44px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box;transition:background-color .35s cubic-bezier(.2,.7,.2,1)}
+.pl-audc:hover{background:#FFD2C8}
+.pl-cyc{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);grid-template-rows:auto auto;align-items:stretch}
+.pl-loop{grid-row:1;grid-column:3/8;display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,.5fr) 40px minmax(0,1fr) 40px minmax(0,.5fr) minmax(0,.5fr);padding-bottom:14px}
+.pl-loop>span{grid-column:2/7;position:relative;height:44px;border:1.5px solid #000000;border-bottom:0;border-radius:22px 22px 0 0;display:flex;justify-content:center}
+.pl-loop>span::after{content:"";position:absolute;left:-7px;bottom:-12px;border:6.5px solid transparent;border-top:9px solid #000000;border-bottom:0}
+.pl-loop em{position:relative;top:-11px;height:20px;padding:0 14px;background:#FCF7F4;font-style:normal;font-size:14px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.pl-step{grid-row:2;border-radius:24px;padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;min-height:190px;box-sizing:border-box;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pl-step:hover{transform:translateY(-6px);opacity:1}
+.pl-arr{grid-row:2;display:flex;align-items:center;justify-content:center}
+.pl-loopm{display:none}
+.pl-fase{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;border-top:1.5px solid #000000;padding:48px 0 72px;scroll-margin-top:96px}
+.pl-fh{position:sticky;top:112px;align-self:start}
+.pl-svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
+.pl-pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pl-pkc{border-radius:28px;padding:36px 36px 40px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box;min-height:500px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pl-pkc:hover{transform:translateY(-8px)}
+.pl-pkc ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.4}
+.pl-pkc li{display:flex;gap:12px;align-items:baseline}
+.pl-pkc li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;transform:translateY(-1px)}
+.pl-ads{background:#000000;color:#FCF7F4;border-radius:32px;padding:64px 56px;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
+@supports (animation-timeline:view()){.pl-case,.pl-word,.pl-audc,.pl-fase,.pl-pkc,.pl-ads{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@media (prefers-reduced-motion:reduce){.pl-word,.pl-tempo,.pl-audc,.pl-fase,.pl-pkc,.pl-ads{animation:none!important}}
+@media (max-width:1100px){.pl-words,.pl-pk{grid-template-columns:minmax(0,1fr)}.pl-word,.pl-pkc{min-height:0}.pl-word .kl{margin-top:8px}}
+@media (max-width:900px){
+.pl-cyc{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.pl-loop{display:none}
+.pl-step,.pl-arr{grid-row:auto;grid-column:auto!important;min-height:0}
+.pl-arr{height:36px}.pl-arr svg{transform:rotate(90deg)}
+.pl-loopm{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:15px;font-weight:600}
+.pl-fase{grid-template-columns:minmax(0,1fr);padding:40px 0 56px}.pl-fh{position:static}
+.pl-tempi,.pl-aud{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+.pl-svc{grid-template-columns:minmax(0,1fr);gap:28px}
+.pl-word,.pl-pkc,.pl-audc{padding:28px 24px 32px!important;border-radius:20px!important}
+.pl-ads{padding:40px 24px!important;border-radius:20px!important}
+.pl-audc .btn{padding:14px 20px!important;gap:8px!important}
+.pl-step{padding:22px 22px 24px;border-radius:20px}
+}
+/* --- QA mobile: smartphone 360–430 px, in verticale e in orizzontale --- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:640px){section[style*=" 128px"]{padding-bottom:88px!important}article img[style*="height:auto"],article img[style*="height: auto"]{min-height:0!important}}
+/* aree di tocco di almeno 44 px su schermi touch (footer, briciole di pane, link testuali) */
+@media (max-width:640px),(pointer:coarse){
+footer a{display:inline-flex;align-items:center;min-height:44px}
+a.nl{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+a.vis{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (min-width:600px) and (max-width:900px){.hdr .hnav{justify-content:flex-start;gap:16px}}
+@media (max-height:500px) and (orientation:landscape){.hdr{position:relative!important}}
+@media (max-width:640px){.pl-pkc .btn,.pl-audc .btn{align-self:stretch!important;justify-content:space-between;font-size:15px!important;padding:14px 20px!important}}
+@media (hover:none){.w:hover{background-size:0% 36%!important;transform:none!important}.row:hover>span,.row:hover>h3,.row:hover svg{transform:none!important}.row:hover .l1 .ch{transform:none!important}.row:hover .l2 .ch{transform:translateY(100%)!important}.tm:hover .ph{transform:none!important}.card:hover{transform:none!important}}
+</style>
+</helmet>
+
+<div style="--ac:{{accent}};width:100%;max-width:1440px;margin:0 auto;box-sizing:border-box;background:#FCF7F4">
+<div class="cur" ref="{{curRef}}" aria-hidden="true"><span class="dot"></span></div>
+
+<!-- NAV -->
+<header class="hdr" style="position:sticky;top:0;z-index:60">
+  <a href="/" class="hlogo"><svg viewBox="150 70 780 262" style="display:block;height:38px;width:auto" role="img" aria-label="Kleo, torna alla home"><path fill="currentColor" d="M156.35,326.23V77.46h45.49v95.96l91.34-95.96h55.09l-111.95,117.28,4.62,5.69c10.31-4.98,20.26-7.460,29.85-7.46,30.21,0,46.91,12.79,57.93,40.87l37.32,92.4h-48.69l-27.72-70.37c-12.44-32.34-26.3-44.07-49.4-44.07-10.66,0-22.03,4.62-33.05,13.5l-5.33,5.69v95.24h-45.49Z"></path><path fill="currentColor" d="M570.03,299.94c19.9,0,37.32-13.5,41.58-33.05h46.91c-8.880,36.61-43.71,62.9-87.07,62.9-53.66,0-94.18-40.16-94.18-92.4s41.23-92.4,93.11-92.4,91.33,39.45,91.33,91.69v9.6h-137.89c2.49,32.34,20.61,53.66,46.2,53.66ZM525.25,216.42h88.14c-4.98-24.88-18.12-41.58-41.94-41.58s-40.51,15.99-46.2,41.58Z"></path><path fill="currentColor" d="M868.91,237.39c0,54.37-39.45,92.4-95.24,92.4s-94.53-38.03-94.53-92.4,39.45-92.4,95.24-92.4,94.53,38.030,94.53,92.4ZM822,239.52v-4.26c0-36.25-19.19-60.42-47.98-60.42s-47.98,24.17-47.98,60.42v4.26c0,35.89,19.19,60.42,47.98,60.42s47.98-24.52,47.98-60.42Z"></path><path fill="#FE6F49" d="M403.61,124.47c0,26.41-14.13,26.41-14.13,52.82s14.13,26.41,14.13,52.81-14.13,26.4-14.13,52.81c0,23.65,7.72,25.63,12.51,44.56h47.1c-.1-17.38-11.49-20.35-14.82-43.8-3.72-26.21,14.08-27.17,14.08-53.58s-14.13-26.41-14.13-52.81,14.13-26.4,14.13-52.81c0-24.49-8.27-25.74-13.01-46.62h-46.46c-.25,19.51,14.73,22.85,14.73,46.63Z"></path><path fill="#FE6F49" d="M901.44,282.72c13.51,0,22.210,8.7,22.21,21.91s-8.71,22.21-22.21,22.21-22.21-8.7-22.21-22.21,9-21.910,22.21-21.91Z"></path></svg></a>
+  <nav class="hnav" aria-label="Menu principale">
+    <a href="/" class="hni">Home</a>
+    <dc-import name="MenuServizi" active="{{ true }}" hint-size="120px,44px"></dc-import>
+    <a href="/progetti" class="hni">Progetti</a>
+    <a href="/team" class="hni">Team</a>
+    <a href="/contatti" class="hni">Contatti</a>
+  </nav>
+  <a href="/contatti" class="btn lt hcta" style="background:{{accent}};color:#000000;padding:13px 22px 13px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Contattaci<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</header>
+
+<!-- TITOLO -->
+<section style="padding:32px 48px 0">
+  <nav aria-label="Percorso" style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px;display:flex;flex-wrap:wrap;gap:6px 10px"><a href="/servizi" class="nl">Servizi</a><span aria-hidden="true">/</span><span aria-current="page">{{nome}}</span></nav>
+  <div class="shero in" style="background:{{accent}};color:#000000;border-radius:28px;padding:48px 56px 56px;min-height:420px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:64px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:24px">
+      <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Servizio {{num}} / {{tot}}</p>
+      <dc-import name="IconaServizio" slug="{{slug}}" size="120" color="#000000" live="{{ true }}" hint-size="120px,120px"></dc-import>
+    </div>
+    <h1 class="d" style="margin:0;max-width:1120px;font-size:clamp(44px,6.6vw,100px);line-height:.95;font-weight:600;letter-spacing:-0.04em">{{nome}}</h1>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="about" style="display:flex;flex-wrap:wrap;gap:32px 64px;padding:96px 48px 112px">
+  <div style="flex:1 1 220px;min-width:0">
+    <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Il nostro approccio</p>
+  </div>
+  <div style="flex:3 1 560px;min-width:0">
+    <p style="margin:0 0 40px;font-size:clamp(26px,3vw,42px);line-height:1.12;font-weight:500;letter-spacing:-0.02em">{{lead}}</p>
+    <div class="sec" style="display:flex;flex-wrap:wrap;gap:24px 48px;font-size:18px;line-height:1.55;color:#000000">
+      <sc-for list="{{intro}}" as="p" hint-placeholder-count="2"><p style="margin:0;flex:1 1 320px">{{p.t}}</p></sc-for>
+    </div>
+  </div>
+</section>
+
+
+<sc-if value="{{isPol}}" hint-placeholder-val="{{true}}">
+<!-- POLITICA · STORIA: DALLA PÓLIS AL KLÉOS -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;gap:32px 64px;margin-bottom:56px">
+    <div style="flex:1 1 220px;min-width:0"><p class="pl-lbl">La nostra storia</p></div>
+    <div style="flex:3 1 560px;min-width:0">
+      <h2 class="d pl-h2" style="margin-bottom:36px">DALLA PÓLIS AL KLÉOS</h2>
+      <p style="margin:0;font-size:clamp(22px,2.4vw,32px);line-height:1.2;font-weight:500;letter-spacing:-0.015em">La comunicazione politica e istituzionale è la parte più vera di Kleo, quella che ci distingue. Politica e reputazione nascono dalla stessa cosa: la comunità. La <em>pólis</em> è la comunità che decide; il <em>kléos</em> è ciò che quella comunità dice di te. Noi lavoriamo nel punto in cui le due si toccano.</p>
+    </div>
+  </div>
+  <p class="pl-lbl" style="margin-bottom:20px">Il concetto in tre parole</p>
+  <div class="pl-words">
+    <article class="pl-word" style="background:#FFD2C8;color:#000000">
+      <p class="gk">Pólis</p><p class="gr">πόλις</p>
+      <p style="margin:0;font-size:17px;line-height:1.5">La città come comunità di cittadini. Da qui <em>politikós</em>: ciò che riguarda tutti.</p>
+      <p class="kl">Partiamo sempre dal territorio e dalle persone.</p>
+    </article>
+    <article class="pl-word" style="background:{{accent}};color:#000000">
+      <p class="gk">Kléos</p><p class="gr">κλέος, da κλύω (klýō), ascoltare</p>
+      <p style="margin:0;font-size:17px;line-height:1.5">Ciò che si sente dire di qualcuno: la fama, la reputazione.</p>
+      <p class="kl">Prima ascoltiamo, poi costruiamo ciò che si dirà.</p>
+    </article>
+    <article class="pl-word" style="background:#000000;color:#FCF7F4">
+      <p class="gk">Agorá</p><p class="gr">ἀγορά, da ἀγείρω (ageírō), radunare</p>
+      <p style="margin:0;font-size:17px;line-height:1.5">La piazza dove la comunità si riunisce, discute e decide.</p>
+      <p class="kl">È il luogo in cui lavoriamo: ieri la piazza, oggi anche social e media.</p>
+    </article>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px 64px;margin-top:112px">
+    <div style="flex:1 1 220px;min-width:0"><p class="pl-lbl">Il legame</p></div>
+    <div style="flex:3 1 560px;min-width:0">
+      <h3 class="d" style="margin:0 0 28px;font-size:clamp(32px,3.6vw,52px);line-height:1.02;font-weight:600;letter-spacing:-0.03em">Due linee che crescono insieme</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:24px 48px;font-size:18px;line-height:1.55">
+        <p style="margin:0;flex:1 1 320px">Il <em>kléos</em> esiste solo dentro una <em>pólis</em>, perché serve qualcuno che ascolti e racconti. E una <em>pólis</em> vive di ciò che si dice di chi la guida.</p>
+        <p style="margin:0;flex:1 1 320px">Reputazione e politica crescono di pari passo. Quando una cresce senza l’altra nascono i due problemi che risolviamo: <strong>la propaganda senza fiducia</strong>, oppure <strong>il buon lavoro che nessuno conosce</strong>. Il nostro mestiere è tenere vicine le due linee.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:32px 64px;margin-top:112px">
+    <div style="flex:1 1 220px;min-width:0"><p class="pl-lbl">Il racconto in tre tempi</p></div>
+    <div class="pl-tempi" style="flex:3 1 560px;min-width:0"><span class="pl-line" aria-hidden="true"></span><span class="pl-dot" aria-hidden="true"></span>
+      <div class="pl-tempo"><p class="d" style="margin:0 0 6px;font-size:18px;font-weight:600">01</p><h3 class="d" style="margin:0 0 14px;font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">La <em>pólis</em></h3><p style="margin:0;font-size:17px;line-height:1.55">Siamo nati come nascevano le <em>póleis</em>: piccoli, dentro una comunità dove tutti si conoscono. Ad Assisi, con una campagna civica per le comunali del 2025, arrivata all’improvviso.</p></div>
+      <div class="pl-tempo"><p class="d" style="margin:0 0 6px;font-size:18px;font-weight:600">02</p><h3 class="d" style="margin:0 0 14px;font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Il <em>kléos</em></h3><p style="margin:0;font-size:17px;line-height:1.55">Lì abbiamo imparato il mestiere dalla parte giusta: prima ascoltare cosa si diceva, poi decidere cosa dire. La lista ha raccolto 1.657 voti e portato 3 consiglieri in consiglio comunale.</p></div>
+      <div class="pl-tempo"><p class="d" style="margin:0 0 6px;font-size:18px;font-weight:600">03</p><h3 class="d" style="margin:0 0 14px;font-size:clamp(28px,2.6vw,38px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Kleo</h3><p style="margin:0;font-size:17px;line-height:1.55">Da quell’esperienza è nata un’agenzia che porta lo stesso metodo a candidati, eletti e amministrazioni.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POLITICA · PERCHÉ NOI: LE PROVE -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d pl-h2">PERCHÉ NOI</h2>
+    <p class="pl-lbl">Le prove dietro il racconto</p>
+  </div>
+  <div class="pl-case">
+    <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <p class="pl-lbl" style="color:#FFD2C8">Una campagna vinta · Caso studio</p>
+      <h3 class="d" style="margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;font-weight:600;letter-spacing:-0.035em">Elezioni comunali di Assisi 2025</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">La comunicazione di una lista civica in un testa a testa tra due coalizioni. Sappiamo cosa serve quando il tempo è poco e la posta è alta.</p>
+      <a href="/progetti-assisi" class="btn dk" style="align-self:flex-start;margin-top:8px;background:{{accent}};color:#000000;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Leggi il caso<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div class="pl-stats">
+      <div style="border-top:1.5px solid #FCF7F4;padding-top:18px"><p class="d" style="font-size:clamp(44px,4.4vw,64px);line-height:1;font-weight:600;letter-spacing:-0.03em">1.657</p><p style="margin-top:10px;font-size:16px;line-height:1.4">voti alla lista</p></div>
+      <div style="border-top:1.5px solid #FCF7F4;padding-top:18px"><p class="d" style="font-size:clamp(44px,4.4vw,64px);line-height:1;font-weight:600;letter-spacing:-0.03em">3</p><p style="margin-top:10px;font-size:16px;line-height:1.4">consiglieri eletti</p></div>
+      <div style="border-top:1.5px solid #FCF7F4;padding-top:18px"><p class="d" style="font-size:clamp(44px,4.4vw,64px);line-height:1;font-weight:600;letter-spacing:-0.03em;color:{{accent}}">10/16</p><p style="margin-top:10px;font-size:16px;line-height:1.4">seggi alla coalizione</p></div>
+    </div>
+  </div>
+  <div class="pl-prove">
+    <article class="pl-audc" style="background:#FFD2C8;border-color:#FFD2C8">
+      <p class="pl-lbl">Esperienza nelle istituzioni europee</p>
+      <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Conosciamo anche il lato di chi governa.</h3>
+      <div class="pl-pers"><p class="d" style="margin:0;font-size:20px;font-weight:600"><a href="/team#lucrezia-fioretti" class="pl-nm">Lucrezia Fioretti</a> · Ufficio stampa &amp; PR</p><p style="margin:0;font-size:17px;line-height:1.5">Laureata con lode in comunicazione internazionale e in Global Security Policies, ha lavorato nell’ufficio stampa del Parlamento europeo, per l’istituzione e per un gruppo politico, e ha curato l’ufficio stampa di campagne elettorali locali ed europee.</p></div>
+      <div class="pl-pers"><p class="d" style="margin:0;font-size:20px;font-weight:600"><a href="/team#francesco-pannone" class="pl-nm">Francesco Pannone</a> · Comunicazione politica &amp; advocacy</p><p style="margin:0;font-size:17px;line-height:1.5">Laureato in Scienze Politiche e Relazioni Internazionali e specializzato in cooperazione e sviluppo, è stato assistente parlamentare accreditato al Parlamento europeo e oggi è policy advisor a Bruxelles, con esperienza diretta nell’amministrazione locale. Lavora tra comunicazione politica e istituzionale, politiche pubbliche e public affairs.</p></div>
+    </article>
+    <article class="pl-audc">
+      <p class="pl-lbl">Lavoro continuativo</p>
+      <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Al fianco degli eletti, anche dopo il voto.</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">Seguiamo con continuità eletti e amministratori del territorio: la comunicazione non finisce il giorno dello spoglio, ma accompagna tutto il mandato.</p>
+      <a href="/team" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Conosci il team<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </article>
+  </div>
+</section>
+
+<!-- POLITICA · A CHI CI RIVOLGIAMO -->
+<section style="padding:0 48px 128px">
+  <p class="pl-lbl" style="margin-bottom:20px">A chi ci rivolgiamo</p>
+  <div class="pl-aud">
+    <article class="pl-audc">
+      <p class="pl-lbl">Per candidati, liste ed eletti</p>
+      <h3 class="d" style="margin:0;font-size:clamp(32px,3.4vw,50px);line-height:1;font-weight:600;letter-spacing:-0.03em">Comunicazione politica</h3>
+      <p style="margin:0 0 12px;font-size:18px;line-height:1.55;max-width:520px">Strategia, campagna, social, ufficio stampa, video e media training: tutto quello che serve per farsi scegliere e, una volta eletti, per raccontare il proprio lavoro.</p>
+      <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Parliamo della tua campagna<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </article>
+    <article class="pl-audc">
+      <p class="pl-lbl">Per enti e amministrazioni</p>
+      <h3 class="d" style="margin:0;font-size:clamp(32px,3.4vw,50px);line-height:1;font-weight:600;letter-spacing:-0.03em">Comunicazione istituzionale</h3>
+      <p style="margin:0 0 12px;font-size:18px;line-height:1.55;max-width:520px">Piani di comunicazione, campagne di pubblica utilità, gestione dei canali dell’ente e rendicontazione di mandato.</p>
+      <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Contattaci<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </article>
+  </div>
+</section>
+
+<!-- POLITICA · IL METODO IN QUATTRO FASI -->
+<section style="padding:0 48px 96px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px">
+    <h2 class="d pl-h2">IL METODO</h2>
+    <p class="pl-lbl">4 fasi</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px 64px;margin-bottom:64px">
+    <p class="d" style="margin:0;flex:1 1 420px;font-size:clamp(28px,3vw,44px);line-height:1.05;font-weight:600;letter-spacing:-0.03em">Prima ascoltiamo. Poi ci facciamo sentire.</p>
+    <p style="margin:0;flex:1 1 420px;font-size:18px;line-height:1.55">Organizziamo il lavoro per fasi del ciclo politico e istituzionale, non per strumenti. Chi si rivolge a noi non pensa «mi serve un post», ma «devo candidarmi» o «devo raccontare cosa ho fatto». Ogni fase la progettiamo, la scriviamo e la gestiamo noi.</p>
+  </div>
+  <div class="pl-cyc" role="list" aria-label="Le quattro fasi del metodo">
+    <div class="pl-loop" aria-hidden="true"><span><em>si corregge la strategia in corsa</em></span></div>
+    <sc-for list="{{fasi}}" as="f" hint-placeholder-count="4">
+      <a href="#{{f.id}}" role="listitem" class="pl-step" style="grid-column:{{f.col}};background:{{f.bg}};color:{{f.fg}};border:{{f.bd}}"><span class="d" style="font-size:16px;font-weight:600">{{f.n}}</span><span class="d" style="font-size:clamp(26px,2.4vw,34px);line-height:1;font-weight:600;letter-spacing:-0.025em">{{f.nome}}</span><span style="margin-top:auto;font-size:15px;line-height:1.4">{{f.breve}}</span></a>
+      <sc-if value="{{f.arr}}" hint-placeholder-val="{{true}}"><span class="pl-arr" style="grid-column:{{f.acol}}" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+    </sc-for>
+  </div>
+  <p class="pl-loopm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Dopo la misura, si corregge la strategia in corsa.</p>
+</section>
+
+<section style="padding:0 48px 128px">
+  <sc-for list="{{fasi}}" as="f" hint-placeholder-count="4">
+    <div class="pl-fase" id="{{f.id}}">
+      <div class="pl-fh">
+        <p class="d" style="margin:0 0 10px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:12px"><span style="width:14px;height:14px;border-radius:50%;background:{{accent}};display:inline-block"></span>Fase {{f.n}}</p>
+        <h3 class="d" style="margin:0 0 20px;font-size:clamp(40px,4.6vw,68px);line-height:.95;font-weight:600;letter-spacing:-0.035em">{{f.nome}}</h3>
+        <p style="margin:0;max-width:420px;font-size:18px;line-height:1.55">{{f.intro}}</p>
+      </div>
+      <div class="pl-svc">
+        <sc-for list="{{f.servizi}}" as="v" hint-placeholder-count="3">
+          <div style="min-width:0;display:flex;flex-direction:column;gap:12px">
+            <dc-import name="IconaServizio" slug="politica" size="24" color="#FE6F49" hint-size="24px,24px"></dc-import>
+            <h4 class="d" style="margin:0;font-size:clamp(22px,2vw,28px);line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{v.titolo}}</h4>
+            <p style="margin:0;font-size:17px;line-height:1.55">{{v.testo}}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+</section>
+
+<!-- POLITICA · TRE PACCHETTI -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d pl-h2">TRE PACCHETTI</h2>
+    <p class="pl-lbl">Per ogni momento del ciclo</p>
+  </div>
+  <div class="pl-pk">
+    <sc-for list="{{pacchetti}}" as="k" hint-placeholder-count="3">
+      <article class="pl-pkc" style="background:{{k.bg}};color:{{k.fg}}">
+        <p class="pl-lbl">{{k.n}} · {{k.quando}}</p>
+        <h3 class="d" style="margin:0;font-size:clamp(40px,4.2vw,64px);line-height:.95;font-weight:600;letter-spacing:-0.035em">{{k.nome}}</h3>
+        <p style="margin:0;font-size:18px;line-height:1.5">{{k.testo}}</p>
+        <ul><sc-for list="{{k.voci}}" as="x" hint-placeholder-count="3"><li>{{x.t}}</li></sc-for></ul>
+        <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:{{k.bbg}};color:{{k.bfg}};padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">{{k.btn}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </article>
+    </sc-for>
+  </div>
+  <p style="margin:28px 0 0;font-size:17px;line-height:1.5">Ogni servizio si può richiedere anche singolarmente, fuori dai pacchetti.</p>
+</section>
+
+<!-- POLITICA · PUBBLICITÀ A PAGAMENTO -->
+<section style="padding:0 48px 128px">
+  <div class="pl-ads">
+    <div style="flex:1 1 440px;min-width:0">
+      <p class="pl-lbl" style="color:#FFD2C8;margin-bottom:20px">Pubblicità politica online</p>
+      <h2 class="d" style="margin:0;font-size:clamp(36px,4.4vw,64px);line-height:1;font-weight:600;letter-spacing:-0.035em">Sappiamo crescere senza budget pubblicitario.</h2>
+    </div>
+    <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px;font-size:18px;line-height:1.55">
+      <p style="margin:0">Dal 10 ottobre 2025, con l’entrata in vigore del regolamento europeo sulla trasparenza della pubblicità politica, Meta (Facebook, Instagram, Threads) e Google non accettano più annunci politici, elettorali e su temi sociali nell’Unione europea.</p>
+      <p style="margin:0">I contenuti organici restano consentiti. Per questo non promettiamo sponsorizzate: puntiamo su contenuti, community, media locali e presenza sul territorio.</p>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- COSA FACCIAMO -->
+<sc-if value="{{notPol}}" hint-placeholder-val="{{false}}">
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d" style="margin:0;font-size:clamp(44px,6vw,88px);line-height:.95;font-weight:600;letter-spacing:-0.04em">COSA FACCIAMO</h2>
+    <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">{{nVoci}} attività</p>
+  </div>
+  <div class="vgrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px">
+    <sc-for list="{{voci}}" as="v" hint-placeholder-count="6">
+      <article class="voce" style="min-width:0;border-top:1.5px solid #000000;padding:32px 0 52px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:14px"><dc-import name="IconaServizio" slug="{{slug}}" size="26" color="#FE6F49" hint-size="26px,26px"></dc-import><span class="d" style="font-size:18px;font-weight:600">{{v.n}}</span></div>
+        <h3 class="d" style="margin:0;font-size:clamp(26px,2.6vw,38px);line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{v.titolo}}</h3>
+        <sc-for list="{{v.testo}}" as="p" hint-placeholder-count="1"><p style="margin:0;max-width:600px;font-size:17px;line-height:1.55">{{p.t}}</p></sc-for>
+      </article>
+    </sc-for>
+  </div>
+</section>
+</sc-if>
+
+<!-- ALTRI SERVIZI -->
+<section style="padding:0 48px 112px">
+  <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px">Altri servizi</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px">
+    <sc-for list="{{altri}}" as="a" hint-placeholder-count="5"><a href="{{a.pagina}}" class="btn lt" style="border:1.5px solid #000000;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px"><dc-import name="IconaServizio" slug="{{a.slug}}" size="20" color="currentColor" hint-size="20px,20px"></dc-import>{{a.nome}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-for>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:{{accent}};color:#000000;padding:112px 48px;border-radius:36px 36px 0 0">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px 64px">
+    <h2 class="d" style="margin:0;flex:1 1 560px;min-width:0;font-size:clamp(40px,5.2vw,80px);line-height:1;font-weight:600;letter-spacing:-0.04em">{{ctaTitolo}}</h2>
+    <div style="flex:0 1 420px;min-width:0">
+      <p style="margin:0 0 28px;font-size:18px;line-height:1.5">{{ctaTesto}}</p>
+      <a href="/contatti" class="btn dk" style="background:#000000;color:#FCF7F4;padding:20px 40px;border-radius:999px;font-weight:700;font-size:18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px">{{ctaBtn}}
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FCF7F4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#000000;color:#FCF7F4;padding:72px 48px 40px;overflow:hidden">
+  <div style="display:flex;flex-wrap:wrap;gap:40px 64px;font-size:16px;line-height:1.55">
+    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Roma</p><p style="margin:0">Via Flaminia, 158<br>00196 Roma (RM)</p></div>
+    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Assisi</p><p style="margin:0">Viale dei Pini, 32<br>06181 Assisi (PG)</p></div>
+    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Scrivici</p><p style="margin:0"><a href="mailto:info@kleocomunicazione.it">info@kleocomunicazione.it</a><br><a href="https://www.kleocomunicazione.it">www.kleocomunicazione.it</a></p></div>
+    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Social</p><p style="margin:0"><a href="https://www.instagram.com/kleocomunicazione/">Instagram</a><br><a href="https://www.linkedin.com/company/kleocomunicazione/">LinkedIn</a><br><a href="https://www.facebook.com/profile.php?id=61587186822650">Facebook</a></p></div>
+  </div>
+  <p style="margin:56px 0 32px;line-height:0;color:#FCF7F4"><svg viewBox="150 70 780 262" style="display:block;width:100%;height:auto" role="img" aria-label="Kleo"><path fill="currentColor" d="M156.35,326.23V77.46h45.49v95.96l91.34-95.96h55.09l-111.95,117.28,4.62,5.69c10.31-4.98,20.26-7.460,29.85-7.46,30.21,0,46.91,12.79,57.93,40.87l37.32,92.4h-48.69l-27.72-70.37c-12.44-32.34-26.3-44.07-49.4-44.07-10.66,0-22.03,4.62-33.05,13.5l-5.33,5.69v95.24h-45.49Z"></path><path fill="currentColor" d="M570.03,299.94c19.9,0,37.32-13.5,41.58-33.05h46.91c-8.880,36.61-43.71,62.9-87.07,62.9-53.66,0-94.18-40.16-94.18-92.4s41.23-92.4,93.11-92.4,91.33,39.45,91.33,91.69v9.6h-137.89c2.49,32.34,20.61,53.66,46.2,53.66ZM525.25,216.42h88.14c-4.98-24.88-18.12-41.58-41.94-41.58s-40.51,15.99-46.2,41.58Z"></path><path fill="currentColor" d="M868.91,237.39c0,54.37-39.45,92.4-95.24,92.4s-94.53-38.03-94.53-92.4,39.45-92.4,95.24-92.4,94.53,38.030,94.53,92.4ZM822,239.52v-4.26c0-36.25-19.19-60.42-47.98-60.42s-47.98,24.17-47.98,60.42v4.26c0,35.89,19.19,60.42,47.98,60.42s47.98-24.52,47.98-60.42Z"></path><path fill="#FE6F49" d="M403.61,124.47c0,26.41-14.13,26.41-14.13,52.82s14.13,26.41,14.13,52.81-14.13,26.4-14.13,52.81c0,23.65,7.72,25.63,12.51,44.56h47.1c-.1-17.38-11.49-20.35-14.82-43.8-3.72-26.21,14.08-27.17,14.08-53.58s-14.13-26.41-14.13-52.81,14.13-26.4,14.13-52.81c0-24.49-8.27-25.74-13.01-46.62h-46.46c-.25,19.51,14.73,22.85,14.73,46.63Z"></path><path fill="#FE6F49" d="M901.44,282.72c13.51,0,22.210,8.7,22.21,21.91s-8.71,22.21-22.21,22.21-22.21-8.7-22.21-22.21,9-21.910,22.21-21.91Z"></path></svg></p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:13px;color:#FFD2C8;border-top:1px solid rgba(252,247,244,.3);padding-top:24px">
+    <span>© 2026 Kleo | Agenzia di comunicazione. Tutti i diritti riservati. P.IVA 15515291001</span>
+    <span style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="#top">Informativa sulla privacy</a><a href="#top">Dichiarazione di accessibilità</a><a href="#top">Termini e condizioni</a></span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"slug": {"editor": "select", "default": "politica", "options": ["politica", "digitale", "ufficio-stampa", "branding", "web-design", "graphic-design"]}, "accent": {"editor": "color", "default": "#FE6F49", "options": ["#FE6F49", "#FFD2C8"]}, "$preview": {"width": 1440, "height": 10130}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    // racconto in tre tempi: il pallino scorre sulla linea tratteggiata e si ferma su inizio, centro e fine
+    this.tl = document.querySelector('.pl-tempi');
+    if (this.tl) {
+      this.tl.classList.add('js');
+      const steps = this.tl.querySelectorAll('.pl-tempo');
+      const ease = (x) => x * x * (3 - 2 * x);
+      this.onTl = () => {
+        const r = this.tl.getBoundingClientRect(), vh = window.innerHeight || 800;
+        const t = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.6)));
+        let p;
+        if (t < 0.22) p = 0; else if (t < 0.4) p = 0.5 * ease((t - 0.22) / 0.18);
+        else if (t < 0.6) p = 0.5; else if (t < 0.78) p = 0.5 + 0.5 * ease((t - 0.6) / 0.18); else p = 1;
+        this.tl.style.setProperty('--p', p.toFixed(3));
+        const on = Math.round(p * 2);
+        steps.forEach((el, k) => el.classList.toggle('on', k === on));
+      };
+      window.addEventListener('scroll', this.onTl, { passive: true });
+      window.addEventListener('resize', this.onTl);
+      this.onTl();
+    }
+    // header: subtle shadow once the page scrolls under it
+    this.hdr = document.querySelector('.hdr');
+    this.onScr = () => { if (this.hdr) this.hdr.classList.toggle('sc', window.scrollY > 8); };
+    window.addEventListener('scroll', this.onScr, { passive: true }); this.onScr();
+    // spring-physics mouse follower (stiffness 420, damping 26) — desktop only, sleeps when idle
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    this.px = -100; this.py = -100; this.vx = 0; this.vy = 0; this.tx = -100; this.ty = -100; this.first = true;
+    this.onMove = (e) => {
+      this.tx = e.clientX; this.ty = e.clientY;
+      if (this.first) { this.px = this.tx; this.py = this.ty; this.first = false; }
+      const t = e.target;
+      const hot = t && t.closest ? !!t.closest('a,button,input,textarea,label,.row') : false;
+      if (this.cur) { this.cur.classList.toggle('hot', hot); this.cur.classList.add('vis'); }
+      this.kick();
+    };
+    this.onLeave = () => { if (this.cur) this.cur.classList.remove('vis'); };
+    window.addEventListener('mousemove', this.onMove);
+    document.addEventListener('mouseleave', this.onLeave);
+    const K = 420, C = 26;
+    this.last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min((now - this.last) / 1000, 1 / 30);
+      this.last = now;
+      this.vx += (-K * (this.px - this.tx) - C * this.vx) * dt;
+      this.vy += (-K * (this.py - this.ty) - C * this.vy) * dt;
+      this.px += this.vx * dt; this.py += this.vy * dt;
+      if (this.cur) this.cur.style.transform = 'translate3d(' + this.px.toFixed(1) + 'px,' + this.py.toFixed(1) + 'px,0)';
+      if (Math.abs(this.vx) + Math.abs(this.vy) < 0.05 && Math.abs(this.px - this.tx) + Math.abs(this.py - this.ty) < 0.2) { this.running = false; return; }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.kick = () => { if (!this.running) { this.running = true; this.last = performance.now(); this.raf = requestAnimationFrame(tick); } };
+  }
+  componentWillUnmount() {
+    if (this.onTl) { window.removeEventListener('scroll', this.onTl); window.removeEventListener('resize', this.onTl); }
+    window.removeEventListener('scroll', this.onScr);
+    window.removeEventListener('mousemove', this.onMove);
+    document.removeEventListener('mouseleave', this.onLeave);
+    cancelAnimationFrame(this.raf);
+  }
+  renderVals() {
+    // ================================================================
+    //  TESTI DELLE PAGINE SERVIZIO — unico punto di modifica.
+    //  Questo file è il modello comune alle sei pagine Servizio-*.dc.html:
+    //  ognuna lo richiama con il proprio "slug".
+    //  Per ogni servizio: nome, intro (il primo paragrafo è quello grande),
+    //  voci (titolo + paragrafi), titolo e testo del riquadro finale.
+    //  L'ordine dell'elenco è anche la numerazione «Servizio 01 / 06».
+    // ================================================================
+    const SERVIZI = [
+      { slug: "politica", pagina: "/comunicazione-politica",
+        nome: "Comunicazione politica & istituzionale",
+        intro: ["La comunicazione politica richiede precisione, coerenza e continuità. Un messaggio sbagliato nei tempi o nel tono può compromettere mesi di lavoro.", "Per questo affianchiamo candidati, amministratori, partiti e organizzazioni con un approccio strutturato: non improvvisazione, ma metodo.", "Lavoriamo sulla costruzione dell’identità pubblica, sulla definizione del messaggio e sulla sua gestione nel tempo — in campagna e fuori campagna."],
+        voci: [
+          { titolo: "Analisi del contesto politico e del territorio",
+            testo: ["Prima di definire qualsiasi strategia, studiamo il quadro in cui il cliente opera: il panorama politico locale, le aspettative dell’elettorato, i temi sensibili, le opportunità comunicative.", "Questa fase ci permette di costruire una strategia fondata sui dati, non sulle impressioni."] },
+          { titolo: "Ideazione di slogan e narrative di campagna",
+            testo: ["Traduciamo valori e obiettivi in messaggi semplici, memorabili e capaci di parlare al pubblico di riferimento. Sviluppiamo la narrativa centrale della campagna e i contenuti che la declinano — dai post social ai materiali di comunicazione istituzionale."] },
+          { titolo: "Gestione della reputazione pubblica",
+            testo: ["Monitoriamo come il soggetto politico viene percepito nel tempo e lavoriamo per rafforzare, o correggere, quella percezione. Presidiamo il racconto pubblico anche nei momenti delicati, con strumenti di media monitoring e un approccio proattivo alla comunicazione."] },
+          { titolo: "Definizione del posizionamento",
+            testo: ["Aiutiamo a costruire un’identità chiara, riconoscibile e coerente con i valori del progetto politico.", "Il posizionamento non è uno slogan: è la risposta alla domanda «perché scegliere te». Lavoriamo perché quella risposta sia chiara, credibile e declinabile su tutti i canali."] },
+          { titolo: "Piano di comunicazione integrato",
+            testo: ["Costruiamo un sistema che coordina contenuti, canali e tempistiche in modo coerente. Il piano include obiettivi misurabili, roadmap editoriale, gestione degli eventi comunicativi e protocolli per le situazioni di crisi."] },
+          { titolo: "Formazione per candidati e portavoce",
+            testo: ["Supportiamo chi deve comunicare in pubblico — in un dibattito, in un’intervista, sui social — con sessioni pratiche su linguaggio, tono, gestione delle domande difficili e presenza sui media. La comunicazione politica si impara anche facendola meglio."] }
+        ],
+        ctaTitolo: "Partiamo da una Mappatura.",
+        ctaTesto: "Ascoltiamo il territorio, analizziamo la comunicazione attuale e ne parliamo insieme in un incontro di restituzione: è il modo più semplice per capire da dove partire.",
+        ctaBtn: "Richiedi una Mappatura" },
+      { slug: "digitale", pagina: "/social-media",
+        nome: "Comunicazione digitale & social media",
+        intro: ["Essere presenti sui social non è lo stesso che comunicare. La differenza sta nella strategia: sapere cosa dire, a chi, su quale canale e con quale continuità.", "Gestiamo la presenza digitale di aziende, professionisti e istituzioni con un approccio editoriale strutturato — non contenuti a caso, ma una comunicazione coerente con l’identità e gli obiettivi del cliente."],
+        voci: [
+          { titolo: "Strategia di comunicazione digitale",
+            testo: ["Definiamo insieme obiettivi, pubblico di riferimento, canali prioritari e tono di voce. La strategia è il punto di partenza di tutto: senza di essa, anche i contenuti meglio fatti rischiano di non raggiungere le persone giuste. Consegniamo un documento operativo che guida le attività nel tempo."] },
+          { titolo: "Copywriting per social e siti web",
+            testo: ["Scriviamo testi pensati per funzionare in ogni contesto digitale: post social, caption, articoli di blog, testi per landing page. Il copy non è solo testo: è il modo in cui il brand parla, si posiziona e convince. Lavoriamo perché ogni parola abbia un senso preciso."] },
+          { titolo: "Community management",
+            testo: ["Gestiamo le interazioni con il pubblico: risposte ai commenti, gestione dei messaggi privati, moderazione. La community non si costruisce solo pubblicando: si costruisce anche ascoltando e rispondendo in modo coerente con la voce del brand."] },
+          { titolo: "Piano editoriale e calendario contenuti",
+            testo: ["Organizziamo i contenuti in un calendario strutturato, bilanciando temi informativi, promozionali e relazionali. Il piano editoriale garantisce continuità e coerenza — due requisiti fondamentali per costruire una presenza digitale riconoscibile e non dipendente dall’ispirazione del momento."] },
+          { titolo: "Content creation per post, carousel e stories",
+            testo: ["Produciamo contenuti visivi e testuali adatti ai diversi formati dei canali social — feed, carousel, stories, reel — nel rispetto delle linee guida visive del brand. Ogni contenuto è progettato per funzionare nel formato in cui viene pubblicato, non adattato a posteriori."] },
+          { titolo: "Sponsorizzazioni e campagne adv",
+            testo: ["Pianifichiamo e gestiamo campagne a pagamento su Meta, LinkedIn e Google per aumentare visibilità, traffico e contatti qualificati. Definiamo target, budget, creatività e obiettivi, e monitoriamo le performance per ottimizzare i risultati nel corso della campagna."] }
+        ],
+        ctaTitolo: "Vuoi strutturare la presenza digitale del tuo brand?",
+        ctaTesto: "Raccontaci la situazione: ti offriamo una prima call conoscitiva gratuita per capire insieme da dove partire." },
+      { slug: "ufficio-stampa", pagina: "/ufficio-stampa",
+        nome: "Ufficio stampa & PR",
+        intro: ["Gestire bene i rapporti con i media significa presidiare il racconto pubblico con metodo e tempestività. Non basta avere una buona storia: bisogna sapere come raccontarla, a chi, e quando.", "Supportiamo aziende, professionisti e istituzioni nella relazione con giornalisti e testate, costruendo visibilità qualificata e coerente con gli obiettivi di comunicazione."],
+        voci: [
+          { titolo: "Redazione e distribuzione di comunicati stampa",
+            testo: ["Scriviamo comunicati chiari, ben strutturati e adatti agli interlocutori media a cui sono destinati. Ogni testo è costruito per rispondere alle domande del giornalista prima ancora che le faccia, e distribuito ai contatti giusti nel momento più efficace."] },
+          { titolo: "Media relations e gestione contatti stampa",
+            testo: ["Costruiamo e coltiviamo relazioni con giornalisti, redazioni e testate di settore. Il rapporto con i media si coltiva nel tempo, non si improvvisa quando si ha qualcosa da comunicare. Lavoriamo in continuità perché ogni uscita stampa sia un’opportunità di posizionamento, non una comparsa occasionale."] },
+          { titolo: "Crisis communication e gestione reputazionale",
+            testo: ["Quando la reputazione è sotto pressione, i tempi di risposta e la qualità del messaggio fanno la differenza. Interveniamo nelle situazioni critiche con un approccio strutturato: valutazione del contesto, definizione della narrativa, comunicazione verso i media e gestione del flusso informativo."] },
+          { titolo: "Organizzazione di interviste e uscite editoriali",
+            testo: ["Identifichiamo le opportunità editoriali più adatte al cliente — interviste, articoli di approfondimento, partecipazioni a rubriche — e le gestiamo in ogni fase: dal briefing preparatorio alla pubblicazione, con attenzione al messaggio e al contesto."] },
+          { titolo: "Rassegna stampa e monitoraggio media",
+            testo: ["Raccogliamo sistematicamente le uscite stampa del cliente e dei competitor, analizziamo la copertura ottenuta e forniamo report periodici. Il monitoraggio ci permette di misurare l’efficacia delle attività svolte e di adattare la strategia in corso."] },
+          { titolo: "Media kit e materiali per la stampa",
+            testo: ["Prepariamo strumenti informativi chiari e professionali che facilitano il lavoro dei giornalisti: schede sintetiche, biografie, dossier tematici, comunicati di background. Un buon media kit riduce le barriere alla copertura e aumenta la probabilità di uscite accurate."] }
+        ],
+        ctaTitolo: "Vuoi costruire una presenza più solida nei media?",
+        ctaTesto: "Raccontaci la situazione: ti offriamo una prima call conoscitiva gratuita per capire insieme da dove partire." },
+      { slug: "branding", pagina: "/branding",
+        nome: "Branding",
+        intro: ["Un brand efficace non è semplicemente riconoscibile: è chiaro su cosa rappresenta, coerente in ogni punto di contatto con il pubblico e capace di distinguersi nel suo mercato di riferimento.", "Costruiamo identità di marca per aziende, studi professionali e organizzazioni che vogliono definire con precisione chi sono — e comunicarlo in modo credibile e coerente."],
+        voci: [
+          { titolo: "Brand strategy e posizionamento",
+            testo: ["Analizziamo il contesto in cui il brand opera, i competitor diretti e il pubblico di riferimento per definire un posizionamento chiaro e distintivo. La strategia di brand risponde a una domanda fondamentale: perché un cliente dovrebbe scegliere voi? Lavoriamo perché quella risposta sia precisa, onesta e comunicabile."] },
+          { titolo: "Logo design e restyling",
+            testo: ["Progettiamo loghi funzionali, attuali e versatili — costruiti per funzionare su tutti i supporti, dal digitale alla stampa. Per realtà già esistenti, gestiamo anche processi di restyling che aggiornano l’immagine senza disperdere il riconoscimento già costruito."] },
+          { titolo: "Brand book e linee guida",
+            testo: ["Formalizziamo tutte le regole d’uso dell’identità visiva in un documento operativo completo: logo, colori, tipografia, tono di voce, esempi di applicazione corretta e scorretta. Il brand book è lo strumento che permette a chiunque lavori sul brand — internamente o esternamente — di mantenere coerenza nel tempo."] },
+          { titolo: "Naming e pay-off",
+            testo: ["Sviluppiamo nomi di brand e pay-off per nuove realtà o per progetti di rebranding. Un buon nome è breve, memorabile, libero da conflitti e capace di comunicare qualcosa di rilevante sul brand. Il pay-off è il complemento verbale dell’identità: in poche parole, dice chi sei e perché conta."] },
+          { titolo: "Definizione del sistema visivo",
+            testo: ["Definiamo la palette cromatica, la tipografia, gli elementi grafici ricorrenti e le regole di composizione che costituiscono il linguaggio visivo del brand. Un sistema visivo coerente è ciò che rende un brand riconoscibile a colpo d’occhio, su qualsiasi canale."] },
+          { titolo: "Materiali coordinati per stampa e digitale",
+            testo: ["Realizziamo gli asset grafici che danno corpo all’identità visiva: carta intestata, biglietti da visita, firma email, template per le presentazioni, modelli per i social. Ogni materiale è progettato come parte di un sistema coerente, non come un elemento isolato."] }
+        ],
+        ctaTitolo: "Stai costruendo una nuova identità o vuoi rinnovare quella esistente?",
+        ctaTesto: "Raccontaci il progetto: ti offriamo una prima call conoscitiva gratuita per capire insieme come impostare il lavoro." },
+      { slug: "web-design", pagina: "/web-design",
+        nome: "Web design",
+        intro: ["Un sito web è spesso il primo punto di contatto tra un brand e il suo pubblico. Deve comunicare bene, caricarsi velocemente, funzionare su ogni dispositivo e guidare l’utente verso un’azione precisa.", "Progettiamo siti web per aziende, professionisti e istituzioni che vogliono una presenza online in grado di rappresentare davvero il loro valore — non solo una vetrina, ma uno strumento di comunicazione attivo."],
+        voci: [
+          { titolo: "Progettazione UX e architettura del sito",
+            testo: ["Strutturiamo i contenuti del sito partendo dall’utente: come naviga, cosa cerca, dove si blocca. L’architettura dell’informazione e i percorsi di navigazione vengono definiti prima di qualsiasi scelta estetica, perché un sito bello ma difficile da usare non converte."] },
+          { titolo: "Sviluppo siti web corporate e istituzionali",
+            testo: ["Realizziamo siti su misura per aziende, enti e organizzazioni con esigenze specifiche di rappresentazione, contenuto e funzionalità. Ogni progetto parte da un brief strategico e si chiude con un sito testato, documentato e pronto per essere gestito in autonomia dal cliente."] },
+          { titolo: "Landing page per campagne e lead generation",
+            testo: ["Progettiamo pagine dedicate a obiettivi specifici: raccogliere contatti, promuovere un evento, presentare un’offerta. Una landing page efficace ha una struttura chiara, un messaggio unico e una call-to-action ben posizionata. Lavoriamo su tutti e tre questi elementi."] },
+          { titolo: "Design responsive e mobile first",
+            testo: ["Progettiamo pensando prima allo schermo mobile, poi a quello desktop. La maggior parte degli utenti naviga da smartphone: un sito che non funziona bene su mobile perde contatti ancora prima di averli coinvolti. Ogni interfaccia viene testata su dispositivi reali."] },
+          { titolo: "Ottimizzazione SEO tecnica e on-page",
+            testo: ["Lavoriamo sulla struttura tecnica del sito — velocità di caricamento, markup semantico, URL, metadati — e sui contenuti di ogni pagina per migliorare la visibilità organica sui motori di ricerca. La SEO non è un’aggiunta finale: viene integrata nella progettazione fin dall’inizio."] },
+          { titolo: "Aggiornamento e manutenzione sito",
+            testo: ["Offriamo un servizio continuativo di manutenzione per mantenere il sito aggiornato, sicuro e performante nel tempo. Aggiornamenti di contenuto, correzioni tecniche, backup periodici e monitoraggio delle performance: tutto ciò che serve perché il sito continui a lavorare bene."] }
+        ],
+        ctaTitolo: "Hai bisogno di un nuovo sito o vuoi migliorare quello esistente?",
+        ctaTesto: "Raccontaci il progetto: ti offriamo una prima call conoscitiva gratuita per capire insieme cosa ha più senso fare." },
+      { slug: "graphic-design", pagina: "/graphic-design",
+        nome: "Graphic design",
+        intro: ["La qualità visiva incide direttamente su come un brand viene percepito. Materiali mal progettati trasmettono approssimazione; materiali curati comunicano attenzione e professionalità — prima ancora che il contenuto venga letto.", "Realizziamo materiali grafici per la comunicazione corporate, istituzionale e di campagna, con un approccio che unisce chiarezza visiva, coerenza con l’identità del brand e attenzione alla funzione di ogni pezzo."],
+        voci: [
+          { titolo: "Brochure, company profile e leaflet",
+            testo: ["Progettiamo materiali editoriali stampati e digitali per presentare un’azienda, un servizio o un progetto in modo professionale e ordinato. Dalla struttura dei contenuti all’impaginazione finale, lavoriamo perché ogni pezzo comunichi con chiarezza e rifletta il posizionamento del brand."] },
+          { titolo: "Infografiche e visual data",
+            testo: ["Trasformiamo dati, processi e informazioni complesse in contenuti visivi chiari e immediatamente leggibili. Le infografiche sono utili per report, comunicati, presentazioni e contenuti social: rendono accessibile ciò che altrimenti richiederebbe troppo tempo o attenzione per essere compreso."] },
+          { titolo: "Template grafici per social media",
+            testo: ["Creiamo modelli visivi personalizzati per i canali social del cliente — feed Instagram, LinkedIn, Facebook — coerenti con l’identità visiva del brand e facilmente aggiornabili dal team interno. I template garantiscono continuità e riconoscibilità senza dover reinventare ogni contenuto da zero."] },
+          { titolo: "Presentazioni aziendali e istituzionali",
+            testo: ["Realizziamo presentazioni in formato PowerPoint o PDF per pitch commerciali, briefing istituzionali, eventi e report. Una presentazione ben progettata non solo è più bella: è più facile da seguire, rafforza il messaggio e lascia un’impressione più duratura. Lavoriamo su struttura, gerarchia visiva e leggibilità."] },
+          { titolo: "Materiali per campagne e affissioni",
+            testo: ["Progettiamo materiali visivi per campagne di comunicazione su supporti fisici e digitali: manifesti, banner, affissioni urbane, materiale da stand. Ogni formato ha le sue regole di leggibilità e impatto visivo — le conosciamo e le applichiamo."] },
+          { titolo: "Locandine, flyer e inviti",
+            testo: ["Realizziamo materiali per eventi, conferenze, presentazioni pubbliche e comunicazioni promozionali. Curiamo ogni dettaglio: gerarchia delle informazioni, scelta tipografica, equilibrio tra testo e immagine, compatibilità con i formati di stampa richiesti."] }
+        ],
+        ctaTitolo: "Hai bisogno di materiali grafici per la tua comunicazione?",
+        ctaTesto: "Raccontaci il progetto: ti offriamo una prima call conoscitiva gratuita per capire insieme cosa ha più senso produrre." }
+    ];
+
+    // ---- Comunicazione politica: metodo in quattro fasi e pacchetti ----
+    const FASI = [
+      { id: 'fase-ascoltare', nome: 'Ascoltare', breve: 'territorio, stampa, social, persone', bg: '#FFD2C8', fg: '#000000', bd: '0',
+        intro: 'Prima di parlare capiamo dove siamo: chi c’è, cosa si dice, cosa conta per le persone.',
+        servizi: [
+          { titolo: 'Ascolto del territorio', testo: 'Incontri, rassegna stampa, lettura dei social e mappa degli interlocutori: il quadro politico locale, i temi sensibili e le aspettative di chi vota. Una strategia fondata sui fatti, non sulle impressioni.' }
+        ] },
+      { id: 'fase-costruire', nome: 'Costruire', breve: 'strategia, messaggi, identità, programma', bg: '#FE6F49', fg: '#000000', bd: '0',
+        intro: 'Diamo forma al profilo, ai messaggi e all’identità, perché ogni cosa dica la stessa cosa.',
+        servizi: [
+          { titolo: 'Strategia e posizionamento', testo: 'Profilo del candidato o dell’ente, messaggi chiave e piano di comunicazione. Il posizionamento risponde alla domanda «perché scegliere te»: lavoriamo perché la risposta sia chiara e credibile.' },
+          { titolo: 'Identità visiva', testo: 'Logo della lista, linea grafica e materiali di base, coerenti su ogni canale.' },
+          { titolo: 'Programma e testi', testo: 'Scrittura del programma, discorsi e slogan: valori e obiettivi tradotti in messaggi semplici e memorabili.' }
+        ] },
+      { id: 'fase-comunicare', nome: 'Comunicare', breve: 'social, stampa, enti, territorio', bg: '#000000', fg: '#FCF7F4', bd: '0',
+        intro: 'Portiamo il messaggio dove sono le persone: sui social, sui media, nei canali dell’ente e in piazza.',
+        servizi: [
+          { titolo: 'Social media management', testo: 'Piano editoriale, contenuti e gestione della community.' },
+          { titolo: 'Ufficio stampa', testo: 'Comunicati, rapporti con i media locali e conferenze stampa, anche nei momenti delicati.' },
+          { titolo: 'Comunicazione istituzionale', testo: 'Piani di comunicazione per enti, campagne di pubblica utilità, newsletter e canali dell’ente.' },
+          { titolo: 'Foto e video', testo: 'Ritratti, reel e video di presentazione.' },
+          { titolo: 'Eventi e territorio', testo: 'Materiali per incontri, porta a porta e stampa.' },
+          { titolo: 'Media training', testo: 'Preparazione a interviste, dibattiti e dirette: linguaggio, tono e gestione delle domande difficili.' }
+        ] },
+      { id: 'fase-misurare', nome: 'Misurare', breve: 'risultati, report, correzioni', bg: '#FCF7F4', fg: '#000000', bd: '1.5px solid #000000',
+        intro: 'Guardiamo cosa ha funzionato e correggiamo la strategia in corsa.',
+        servizi: [
+          { titolo: 'Report dei risultati', testo: 'Cosa ha funzionato su social e stampa, con le correzioni da fare in corsa.' },
+          { titolo: 'Rendicontazione di mandato', testo: 'Bilancio di mandato e report pubblici, per raccontare con chiarezza cosa è stato fatto.' }
+        ] }
+    ];
+    const PACCHETTI = [
+      { nome: 'Mappatura', quando: 'Il punto di partenza', bg: '#FE6F49', fg: '#000000', btn: 'Richiedi una Mappatura', bbg: '#000000', bfg: '#FCF7F4',
+        testo: 'Ascoltiamo il territorio e analizziamo la comunicazione attuale, poi ti raccontiamo cosa abbiamo visto in un incontro di restituzione.',
+        voci: ['Ascolto del territorio', 'Analisi della comunicazione attuale', 'Incontro di restituzione'] },
+      { nome: 'Campagna', quando: 'Per i mesi del voto', bg: '#000000', fg: '#FCF7F4', btn: 'Parliamo della tua campagna', bbg: '#FE6F49', bfg: '#000000',
+        testo: 'Tutte e quattro le fasi del metodo, per l’intera durata della campagna elettorale.',
+        voci: ['Ascoltare', 'Costruire', 'Comunicare', 'Misurare'] },
+      { nome: 'Mandato', quando: 'Per chi governa', bg: '#FFD2C8', fg: '#000000', btn: 'Parliamo del tuo mandato', bbg: '#000000', bfg: '#FCF7F4',
+        testo: 'Un canone mensile per eletti e amministrazioni, per comunicare con continuità durante il mandato.',
+        voci: ['Social', 'Ufficio stampa', 'Monitoraggio', 'Rendicontazione di mandato'] }
+    ];
+    const pad = (n) => String(n).padStart(2, '0');
+    const slug = this.props.slug || 'politica';
+    const i = Math.max(0, SERVIZI.findIndex((x) => x.slug === slug));
+    const s = SERVIZI[i];
+    return {
+      curRef: (el) => { this.cur = el; }, accent: this.props.accent ?? '#FE6F49',
+      slug: s.slug, nome: s.nome, num: pad(i + 1), tot: pad(SERVIZI.length),
+      lead: s.intro[0], intro: s.intro.slice(1).map((t) => ({ t })),
+      nVoci: pad(s.voci.length),
+      voci: s.voci.map((v, k) => ({ n: pad(k + 1), titolo: v.titolo, testo: v.testo.map((t) => ({ t })) })),
+      altri: SERVIZI.filter((x, k) => k !== i).map((x) => ({ slug: x.slug, nome: x.nome, pagina: x.pagina })),
+      ctaTitolo: s.ctaTitolo, ctaTesto: s.ctaTesto, ctaBtn: s.ctaBtn || 'Parliamo del tuo progetto',
+      isPol: s.slug === 'politica', notPol: s.slug !== 'politica',
+      fasi: FASI.map((f, k) => Object.assign({}, f, { n: pad(k + 1), col: String(k * 2 + 1), acol: String(k * 2 + 2), arr: k < FASI.length - 1 })),
+      pacchetti: PACCHETTI.map((k, j) => Object.assign({}, k, { n: pad(j + 1), voci: k.voci.map((t) => ({ t })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

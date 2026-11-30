@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleo — Icone dei servizi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Nohemi";src:url("assets/0da623bcce076ed45a09518acdae622c.woff2") format("woff2"),url("assets/31174d0261036412a022a5805544a926.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/e2b6cb7849ef1579befc75edea180f03.woff2") format("woff2"),url("assets/d9207ed2b592ffbc1f40e9854778ba4d.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("assets/3dcee14e8228821ebb4a7ab4d99a2caa.woff2") format("woff2"),url("assets/479b529eaebdb74f99ca69cfd4133f0a.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+body{margin:0;background:#FCF7F4}
+</style>
+</helmet>
+<div style="padding:56px;background:#FCF7F4;color:#000000;font-family:'Open Sauce One',system-ui,sans-serif;box-sizing:border-box">
+  <p style="margin:0 0 12px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Icone dei servizi</p>
+  <h1 style="margin:0 0 48px;font-family:'Nohemi',system-ui,sans-serif;font-size:56px;line-height:1;font-weight:600;letter-spacing:-0.035em">Una forma per ogni servizio</h1>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+    <sc-for list="{{icone}}" as="i" hint-placeholder-count="6">
+      <div class="ishow" style="background:{{i.bg}};color:{{i.fg}};border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:28px;min-height:360px;box-sizing:border-box">
+        <dc-import name="IconaServizio" slug="{{i.slug}}" size="112" color="{{i.fg}}" live="{{ true }}" hint-size="112px,112px"></dc-import>
+        <div>
+          <p style="margin:0 0 10px;font-family:'Nohemi',system-ui,sans-serif;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{i.nome}}</p>
+          <p style="margin:0 0 8px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">{{i.forma}}</p>
+          <p style="margin:0;font-size:17px;line-height:1.5">{{i.senso}}</p>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1344,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = [
+      { slug: 'politica', nome: 'Comunicazione politica & istituzionale', forma: 'Asterisco che ruota', senso: 'Tante voci attorno a un unico centro: il messaggio coerente che arriva in ogni direzione.' },
+      { slug: 'digitale', nome: 'Comunicazione digitale & social media', forma: 'Punto e onde', senso: 'Un contenuto che si propaga, onda dopo onda, verso la community: presenza continua, non occasionale.' },
+      { slug: 'ufficio-stampa', nome: 'Ufficio stampa & PR', forma: 'Virgolette', senso: 'Dare voce e farsi citare: le parole giuste, sulle testate giuste.' },
+      { slug: 'branding', nome: 'Branding', forma: 'Cornice e punto', senso: 'Un sistema che gira attorno a un’idea centrale: il punto, come quello di Kleo.' },
+      { slug: 'web-design', nome: 'Web design', forma: 'Griglia di moduli', senso: 'Un’architettura fatta di blocchi che si adattano a ogni schermo.' },
+      { slug: 'graphic-design', nome: 'Graphic design', forma: 'Cerchio, quadrato, triangolo', senso: 'Le forme prime del linguaggio visivo, combinate per comunicare.' }
+    ];
+    const pal = [{ bg: '#FE6F49', fg: '#000000' }, { bg: '#000000', fg: '#FCF7F4' }, { bg: '#FFD2C8', fg: '#000000' }];
+    return { icone: I.map((x, k) => Object.assign({}, x, pal[k % 3])) };
+  }
+}
+</script>
+</body>
+</html>

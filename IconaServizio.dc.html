@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kleo — Icona servizio (componente)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* Icone dei servizi: forme astratte, una per servizio. Si muovono sempre
+   quando "live" è attivo (riquadro in alto nelle pagine servizio);
+   altrove restano ferme e partono al passaggio del mouse. */
+.isv{display:inline-flex;flex:none;line-height:0}
+.isv svg{display:block;width:100%;height:100%;overflow:visible}
+.isv .a{transform-box:fill-box;transform-origin:center}
+/* le animazioni partono solo quando l'icona è "live" o al passaggio del mouse;
+   togliendo il mouse l'icona torna subito alla forma di riposo (niente pose bloccate a metà) */
+/* 1 · politica: l'asterisco, tante voci attorno a un centro */
+.isv.live .pol,a:hover .isv .pol,.svi:hover .isv .pol,.voce:hover .isv .pol,.ishow:hover .isv .pol{animation:isv-spin 14s linear infinite}
+/* 2 · digitale: un contenuto che si propaga a onde */
+.isv.live .dg1,a:hover .isv .dg1,.svi:hover .isv .dg1,.voce:hover .isv .dg1,.ishow:hover .isv .dg1{animation:isv-wave 2.6s cubic-bezier(.2,.7,.2,1) infinite}
+.isv.live .dg2,a:hover .isv .dg2,.svi:hover .isv .dg2,.voce:hover .isv .dg2,.ishow:hover .isv .dg2{animation:isv-wave 2.6s cubic-bezier(.2,.7,.2,1) 1.3s infinite}
+/* 3 · ufficio stampa: le virgolette, essere citati */
+.isv.live .us1,a:hover .isv .us1,.svi:hover .isv .us1,.voce:hover .isv .us1,.ishow:hover .isv .us1{animation:isv-bob 2.4s ease-in-out infinite}
+.isv.live .us2,a:hover .isv .us2,.svi:hover .isv .us2,.voce:hover .isv .us2,.ishow:hover .isv .us2{animation:isv-bob 2.4s ease-in-out 1.2s infinite}
+/* 4 · branding: una cornice che ruota attorno a un'idea centrale */
+.isv.live .br1,a:hover .isv .br1,.svi:hover .isv .br1,.voce:hover .isv .br1,.ishow:hover .isv .br1{animation:isv-turn 4.8s cubic-bezier(.65,0,.35,1) infinite}
+.isv.live .br2,a:hover .isv .br2,.svi:hover .isv .br2,.voce:hover .isv .br2,.ishow:hover .isv .br2{animation:isv-beat 2.4s ease-in-out infinite}
+/* 5 · web design: una griglia modulare che si adatta */
+.isv.live .wd1,a:hover .isv .wd1,.svi:hover .isv .wd1,.voce:hover .isv .wd1,.ishow:hover .isv .wd1{animation:isv-tile 3.2s cubic-bezier(.65,0,.35,1) infinite}
+.isv.live .wd2,a:hover .isv .wd2,.svi:hover .isv .wd2,.voce:hover .isv .wd2,.ishow:hover .isv .wd2{animation:isv-tile 3.2s cubic-bezier(.65,0,.35,1) .8s infinite}
+.isv.live .wd3,a:hover .isv .wd3,.svi:hover .isv .wd3,.voce:hover .isv .wd3,.ishow:hover .isv .wd3{animation:isv-tile 3.2s cubic-bezier(.65,0,.35,1) 2.4s infinite}
+.isv.live .wd4,a:hover .isv .wd4,.svi:hover .isv .wd4,.voce:hover .isv .wd4,.ishow:hover .isv .wd4{animation:isv-tile 3.2s cubic-bezier(.65,0,.35,1) 1.6s infinite}
+/* 6 · graphic design: cerchio, quadrato, triangolo */
+.isv.live .gd1,a:hover .isv .gd1,.svi:hover .isv .gd1,.voce:hover .isv .gd1,.ishow:hover .isv .gd1{animation:isv-orbit 6s ease-in-out infinite}
+.isv.live .gd2,a:hover .isv .gd2,.svi:hover .isv .gd2,.voce:hover .isv .gd2,.ishow:hover .isv .gd2{animation:isv-tilt2 6s ease-in-out infinite}
+.isv.live .gd3,a:hover .isv .gd3,.svi:hover .isv .gd3,.voce:hover .isv .gd3,.ishow:hover .isv .gd3{animation:isv-tilt 6s ease-in-out infinite}
+@keyframes isv-spin{to{transform:rotate(360deg)}}
+@keyframes isv-wave{0%{transform:scale(1);opacity:1}70%{transform:scale(1.22);opacity:0}71%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes isv-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14%)}}
+@keyframes isv-turn{0%,15%{transform:rotate(0)}50%,65%{transform:rotate(45deg)}100%{transform:rotate(90deg)}}
+@keyframes isv-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+@keyframes isv-tile{0%,40%,100%{transform:scale(1)}20%{transform:scale(.45)}}
+@keyframes isv-orbit{0%,100%{transform:translate(0,0)}50%{transform:translate(12%,10%)}}
+@keyframes isv-tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-18deg)}}
+@keyframes isv-tilt2{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.isv .a{animation:none!important}}
+</style>
+</helmet>
+<span class="{{cls}}" style="width:{{size}}px;height:{{size}}px;color:{{color}}" aria-hidden="true">
+<sc-if value="{{isPol}}" hint-placeholder-val="{{true}}">
+<svg viewBox="-50 -50 100 100"><g class="a pol" stroke="currentColor" stroke-width="17"><line x1="0" y1="-46" x2="0" y2="46"></line><line x1="-46" y1="0" x2="46" y2="0"></line><line x1="-32.5" y1="-32.5" x2="32.5" y2="32.5"></line><line x1="-32.5" y1="32.5" x2="32.5" y2="-32.5"></line></g></svg>
+</sc-if>
+<sc-if value="{{isDig}}" hint-placeholder-val="{{false}}">
+<svg viewBox="-50 -50 100 100"><circle cx="0" cy="0" r="14" fill="currentColor"></circle><circle class="a dg1" cx="0" cy="0" r="27" fill="none" stroke="currentColor" stroke-width="8"></circle><circle class="a dg2" cx="0" cy="0" r="42" fill="none" stroke="currentColor" stroke-width="8"></circle></svg>
+</sc-if>
+<sc-if value="{{isUff}}" hint-placeholder-val="{{false}}">
+<svg viewBox="-50 -50 100 100"><g class="a us1"><circle cx="-24" cy="14" r="18" fill="currentColor"></circle><path d="M-42 14C-42-14-30-32-6-42l5 10C-17-24-24-12-24 14Z" fill="currentColor"></path></g><g class="a us2"><circle cx="24" cy="14" r="18" fill="currentColor"></circle><path d="M6 14C6-14 18-32 42-42l5 10C31-24 24-12 24 14Z" fill="currentColor"></path></g></svg>
+</sc-if>
+<sc-if value="{{isBra}}" hint-placeholder-val="{{false}}">
+<svg viewBox="-50 -50 100 100"><rect class="a br1" x="-33" y="-33" width="66" height="66" rx="6" fill="none" stroke="currentColor" stroke-width="9"></rect><circle class="a br2" cx="0" cy="0" r="13" fill="currentColor"></circle></svg>
+</sc-if>
+<sc-if value="{{isWeb}}" hint-placeholder-val="{{false}}">
+<svg viewBox="-50 -50 100 100"><rect class="a wd1" x="-46" y="-46" width="41" height="41" rx="10" fill="currentColor"></rect><rect class="a wd2" x="5" y="-46" width="41" height="41" rx="10" fill="currentColor"></rect><rect class="a wd3" x="-46" y="5" width="41" height="41" rx="10" fill="currentColor"></rect><rect class="a wd4" x="5" y="5" width="41" height="41" rx="10" fill="none" stroke="currentColor" stroke-width="8"></rect></svg>
+</sc-if>
+<sc-if value="{{isGra}}" hint-placeholder-val="{{false}}">
+<svg viewBox="-50 -50 100 100"><circle class="a gd1" cx="-20" cy="-20" r="24" fill="currentColor"></circle><rect class="a gd2" x="2" y="-12" width="42" height="42" fill="none" stroke="currentColor" stroke-width="8"></rect><path class="a gd3" d="M-44 46L-20 4 4 46Z" fill="currentColor"></path></svg>
+</sc-if>
+</span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"slug":{"editor":"select","default":"politica","options":["politica","digitale","ufficio-stampa","branding","web-design","graphic-design"]},"size":{"editor":"number","default":96},"color":{"editor":"color","default":"#000000","options":["#000000","#FE6F49","#FCF7F4"]},"live":{"editor":"boolean","default":true},"$preview":{"width":120,"height":120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Icone dei servizi. Il significato di ogni forma:
+    //  politica        asterisco che ruota: tante voci attorno a un unico centro, il messaggio coerente
+    //  digitale        punto e onde: un contenuto che si propaga, con continuità, verso la community
+    //  ufficio-stampa  virgolette: dare voce, essere citati nel modo giusto
+    //  branding        cornice e punto: la struttura dell'identità attorno a un'idea centrale
+    //  web-design      griglia di moduli: un'architettura che si adatta a ogni schermo
+    //  graphic-design  cerchio, quadrato, triangolo: le forme prime del linguaggio visivo
+    const slug = this.props.slug || 'politica';
+    const live = this.props.live === true || this.props.live === 'true';
+    const size = Number(this.props.size) || 96;
+    return {
+      cls: 'isv' + (live ? ' live' : ''), size, color: this.props.color || '#000000',
+      isPol: slug === 'politica', isDig: slug === 'digitale', isUff: slug === 'ufficio-stampa',
+      isBra: slug === 'branding', isWeb: slug === 'web-design', isGra: slug === 'graphic-design'
+    };
+  }
+}
+</script>
+</body>
+</html>
