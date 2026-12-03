@@ -70,6 +70,10 @@
 <p>Ufficio stampa &amp; PR</p>
 <p>Francesco Pannone</p>
 <p>Comunicazione politica &amp; advocacy</p>
+<p>David Derna</p>
+<p>Comunicazione politica &amp; istituzionale</p>
+<p>Valerio Novelli</p>
+<p>Foto &amp; video per la comunicazione politica</p>
 <p>Alessandro Nardecchia</p>
 <p>Web design &amp; contenuti digitali</p>
 <p>Giulia Violini</p>
@@ -99,7 +103,7 @@
 <p>Informativa sulla privacy</p>
 <p>Dichiarazione di accessibilità</p>
 <p>Note legali</p>
-<nav aria-label="Collegamenti"><ul><li><a href="/comunicazione-politica">Comunicazione politica &amp; istituzionale</a></li><li><a href="/social-media">Comunicazione digitale &amp; social media</a></li><li><a href="/ufficio-stampa">Ufficio stampa &amp; PR</a></li><li><a href="/branding">Branding</a></li><li><a href="/web-design">Web design</a></li><li><a href="/graphic-design">Graphic design</a></li><li><a href="/servizi">Tutti i servizi</a></li><li><a href="/progetti">Progetti</a></li><li><a href="/team">Team</a></li><li><a href="/contatti">Contatti</a></li><li><a href="/team#tiziano-cadoni">TC Tiziano Cadoni Founder</a></li><li><a href="/team#lucrezia-fioretti">LF Lucrezia Fioretti Ufficio stampa &amp; PR</a></li><li><a href="/team#francesco-pannone">FP Francesco Pannone Comunicazione politica &amp; advocacy</a></li><li><a href="/team#alessandro-nardecchia">AN Alessandro Nardecchia Web design &amp; contenuti digitali</a></li><li><a href="/team#giulia-violini">GV Giulia Violini Graphic design &amp; brand identity</a></li><li><a href="/team#lorenza-liguori">LL Lorenza Liguori Account &amp; business development</a></li><li><a href="/team#salvatore-bruno">SB Salvatore Bruno Amministrazione &amp; operations</a></li><li><a href="mailto:info@kleocomunicazione.it">info@kleocomunicazione.it</a></li><li><a href="https://www.kleocomunicazione.it">www.kleocomunicazione.it</a></li><li><a href="https://www.instagram.com/kleocomunicazione/">Instagram</a></li><li><a href="https://www.linkedin.com/company/kleocomunicazione/">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61587186822650">Facebook</a></li><li><a href="/privacy">Informativa sulla privacy</a></li><li><a href="/accessibilita">Dichiarazione di accessibilità</a></li><li><a href="/note-legali">Note legali</a></li></ul></nav></div><!--/kleo-static-->
+<nav aria-label="Collegamenti"><ul><li><a href="/comunicazione-politica">Comunicazione politica &amp; istituzionale</a></li><li><a href="/social-media">Comunicazione digitale &amp; social media</a></li><li><a href="/ufficio-stampa">Ufficio stampa &amp; PR</a></li><li><a href="/branding">Branding</a></li><li><a href="/web-design">Web design</a></li><li><a href="/graphic-design">Graphic design</a></li><li><a href="/servizi">Tutti i servizi</a></li><li><a href="/progetti">Progetti</a></li><li><a href="/team">Team</a></li><li><a href="/contatti">Contatti</a></li><li><a href="/team#tiziano-cadoni">TC Tiziano Cadoni Founder</a></li><li><a href="/team#lucrezia-fioretti">LF Lucrezia Fioretti Ufficio stampa &amp; PR</a></li><li><a href="/team#francesco-pannone">FP Francesco Pannone Comunicazione politica &amp; advocacy</a></li><li><a href="/team#david-derna">DD David Derna Comunicazione politica &amp; istituzionale</a></li><li><a href="/team#valerio-novelli">VN Valerio Novelli Foto &amp; video per la comunicazione politica</a></li><li><a href="/team#alessandro-nardecchia">AN Alessandro Nardecchia Web design &amp; contenuti digitali</a></li><li><a href="/team#giulia-violini">GV Giulia Violini Graphic design &amp; brand identity</a></li><li><a href="/team#lorenza-liguori">LL Lorenza Liguori Account &amp; business development</a></li><li><a href="/team#salvatore-bruno">SB Salvatore Bruno Amministrazione &amp; operations</a></li><li><a href="mailto:info@kleocomunicazione.it">info@kleocomunicazione.it</a></li><li><a href="https://www.kleocomunicazione.it">www.kleocomunicazione.it</a></li><li><a href="https://www.instagram.com/kleocomunicazione/">Instagram</a></li><li><a href="https://www.linkedin.com/company/kleocomunicazione/">LinkedIn</a></li><li><a href="https://www.facebook.com/profile.php?id=61587186822650">Facebook</a></li><li><a href="/privacy">Informativa sulla privacy</a></li><li><a href="/accessibilita">Dichiarazione di accessibilità</a></li><li><a href="/note-legali">Note legali</a></li></ul></nav></div><!--/kleo-static-->
 <x-dc>
 <helmet>
 <style>
@@ -317,6 +321,12 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 @media (max-height:500px) and (orientation:landscape){.hdr{position:relative!important}}
 @media (max-width:640px){.cl img{max-height:calc(var(--lh)*.7)!important;max-width:min(100%,calc(var(--lw) + 16%))!important}}
 @media (hover:none){.w:hover{background-size:0% 36%!important;transform:none!important}.row:hover>span,.row:hover>h3,.row:hover svg{transform:none!important}.row:hover .l1 .ch{transform:none!important}.row:hover .l2 .ch{transform:translateY(100%)!important}.tm:hover .ph{transform:none!important}.card:hover{transform:none!important}}
+/* header e footer a tutta larghezza: oltre i 1440 px lo sfondo nero arriva ai bordi dello schermo, il contenuto resta allineato alla colonna della pagina (border-image non cambia l'impaginazione né crea scorrimento laterale) */
+.hdr,footer{border-image:linear-gradient(#000000,#000000) fill 0/0/0 100vmax}
+/* l'ombra dell'header durante lo scorrimento segue la stessa larghezza */
+.hdr.sc{box-shadow:none}
+.hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;border-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0)) fill 0/0/0 100vmax;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
+.hdr.sc::after{opacity:1}
 </style>
 </helmet>
 
@@ -491,7 +501,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FE6F49","options":["#FE6F49","#FFD2C8"]},"$preview":{"width":1440,"height":6720}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FE6F49","options":["#FE6F49","#FFD2C8"]},"$preview":{"width":1440,"height":7270}}'>
 class Component extends DCLogic {
   componentDidMount() {
     // header: subtle shadow once the page scrolls under it

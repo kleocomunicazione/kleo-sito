@@ -282,6 +282,12 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 .lg-s a{text-decoration:underline;text-decoration-color:#FE6F49;text-underline-offset:4px}
 .lg-s a:hover{opacity:1;text-decoration-color:#000000}
 @media (max-width:640px){.lg-s p,.lg-s li{font-size:16px}}
+/* header e footer a tutta larghezza: oltre i 1440 px lo sfondo nero arriva ai bordi dello schermo, il contenuto resta allineato alla colonna della pagina (border-image non cambia l'impaginazione né crea scorrimento laterale) */
+.hdr,footer{border-image:linear-gradient(#000000,#000000) fill 0/0/0 100vmax}
+/* l'ombra dell'header durante lo scorrimento segue la stessa larghezza */
+.hdr.sc{box-shadow:none}
+.hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;border-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0)) fill 0/0/0 100vmax;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
+.hdr.sc::after{opacity:1}
 </style>
 </helmet>
 

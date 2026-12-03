@@ -253,6 +253,12 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 @media (max-height:500px) and (orientation:landscape){.hdr{position:relative!important}}
 @media (max-width:640px){.pl-pkc .btn,.pl-audc .btn{align-self:stretch!important;justify-content:space-between;font-size:15px!important;padding:14px 20px!important}}
 @media (hover:none){.w:hover{background-size:0% 36%!important;transform:none!important}.row:hover>span,.row:hover>h3,.row:hover svg{transform:none!important}.row:hover .l1 .ch{transform:none!important}.row:hover .l2 .ch{transform:translateY(100%)!important}.tm:hover .ph{transform:none!important}.card:hover{transform:none!important}}
+/* header e footer a tutta larghezza: oltre i 1440 px lo sfondo nero arriva ai bordi dello schermo, il contenuto resta allineato alla colonna della pagina (border-image non cambia l'impaginazione né crea scorrimento laterale) */
+.hdr,footer{border-image:linear-gradient(#000000,#000000) fill 0/0/0 100vmax}
+/* l'ombra dell'header durante lo scorrimento segue la stessa larghezza */
+.hdr.sc{box-shadow:none}
+.hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;border-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0)) fill 0/0/0 100vmax;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
+.hdr.sc::after{opacity:1}
 </style>
 </helmet>
 
@@ -369,10 +375,12 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
   </div>
   <div class="pl-prove">
     <article class="pl-audc" style="background:#FFD2C8;border-color:#FFD2C8">
-      <p class="pl-lbl">Esperienza nelle istituzioni europee</p>
+      <p class="pl-lbl">Esperienza nelle istituzioni e sul campo</p>
       <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Conosciamo anche il lato di chi governa.</h3>
       <div class="pl-pers"><p class="d" style="margin:0;font-size:20px;font-weight:600"><a href="/team#lucrezia-fioretti" class="pl-nm">Lucrezia Fioretti</a> · Ufficio stampa &amp; PR</p><p style="margin:0;font-size:17px;line-height:1.5">Laureata con lode in comunicazione internazionale e in Global Security Policies, ha lavorato nell’ufficio stampa del Parlamento europeo, per l’istituzione e per un gruppo politico, e ha curato l’ufficio stampa di campagne elettorali locali ed europee.</p></div>
       <div class="pl-pers"><p class="d" style="margin:0;font-size:20px;font-weight:600"><a href="/team#francesco-pannone" class="pl-nm">Francesco Pannone</a> · Comunicazione politica &amp; advocacy</p><p style="margin:0;font-size:17px;line-height:1.5">Laureato in Scienze Politiche e Relazioni Internazionali e specializzato in cooperazione e sviluppo, è stato assistente parlamentare accreditato al Parlamento europeo e oggi è policy advisor a Bruxelles, con esperienza diretta nell’amministrazione locale. Lavora tra comunicazione politica e istituzionale, politiche pubbliche e public affairs.</p></div>
+      <div class="pl-pers"><p class="d" style="margin:0;font-size:20px;font-weight:600"><a href="/team#david-derna" class="pl-nm">David Derna</a> · Comunicazione politica &amp; istituzionale</p><p style="margin:0;font-size:17px;line-height:1.5">Laureato in Scienze Politiche e Relazioni Internazionali e specializzato in comunicazione politica e istituzionale, ha gestito la comunicazione di organizzazioni politiche e sindacali. Conosce da vicino la macchina amministrativa e il rapporto tra istituzioni, cittadini e territori.</p></div>
+      <div class="pl-pers"><p class="d" style="margin:0;font-size:20px;font-weight:600"><a href="/team#valerio-novelli" class="pl-nm">Valerio Novelli</a> · Foto &amp; video</p><p style="margin:0;font-size:17px;line-height:1.5">Fotografo e videomaker specializzato in comunicazione politica e campagne elettorali: racconta candidati, amministratori ed eventi sul territorio con immagini credibili, pensate per i social e per i materiali di campagna.</p></div>
     </article>
     <article class="pl-audc">
       <p class="pl-lbl">Lavoro continuativo</p>
