@@ -141,7 +141,7 @@ a:hover{opacity:.7}
 .row:hover{background:#FFD2C8;opacity:1}
 .fc-serv .row:hover{background:#FCF7F4}
 .row:hover>span:first-child,.row:hover>h3,.row.tap>span:first-child,.row.tap>h3{transform:translateX(24px)}
-.row:hover>span:nth-child(3),.row.tap>span:nth-child(3){transform:translateX(10px)}
+.row:hover>span:nth-child(3),.row.tap>span:nth-child(3){transform:translateX(24px)}
 .row svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .row:hover svg{transform:translateX(-14px)}
 #progetti article{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -229,11 +229,13 @@ footer{padding-top:56px!important}
 .about{padding-top:40px!important;padding-bottom:48px!important}
 .fc-serv{padding-bottom:48px!important}
 .svin{padding-top:48px!important}
-.row{padding:24px 0!important;gap:8px 16px!important}
+.row{padding:24px 0!important;gap:6px 12px!important;grid-template-columns:30px minmax(0,1fr) 28px!important}
+.row .rarr{width:28px;height:28px}
 .fc-con{padding-top:56px!important;padding-bottom:56px!important}
 }
 .row.tap{background:#FFD2C8}
-@media (max-width:640px){.row.tap>span:first-child,.row.tap>h3,.row:hover>span:first-child,.row:hover>h3{transform:translateX(12px)}}
+.fc-serv .row.tap{background:#FCF7F4}
+@media (max-width:640px){.row.tap>span:first-child,.row.tap>h3,.row:hover>span:first-child,.row:hover>h3,.row.tap>span:nth-child(3),.row:hover>span:nth-child(3){transform:translateX(12px)}}
 .row.tap svg{transform:translateX(-14px)}
 .row.tap .l1 .ch{transform:translateY(-100%)}
 .row.tap .l2 .ch{transform:none}
@@ -298,7 +300,7 @@ section[id]{scroll-margin-top:96px}
 .fcard::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;border-radius:inherit;box-shadow:0 -28px 60px -22px rgba(0,0,0,.42);opacity:var(--sh,0);pointer-events:none;z-index:-1}
 .fcard::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#000000;opacity:var(--dim,0);pointer-events:none;z-index:5}
 .fc-chi,.fc-team{background:#FCF7F4;border:1px solid #000000}
-.fc-serv{background:#FFD2C8}
+.fc-serv{background:var(--ac)}
 .fc-cli{background:#000000}
 .fc-con{background:var(--ac)}
 @media (max-width:760px){
@@ -425,11 +427,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   </div>
   <div>
     <sc-for list="{{services}}" as="s" hint-placeholder-count="7">
-      <a href="{{s.href}}" class="row" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:34px 0;border-top:1.5px solid #000000;opacity:1">
-        <span class="d" style="flex:0 0 72px;font-size:18px;font-weight:600;color:#000000">{{s.n}}</span>
-        <h3 class="d" style="margin:0;flex:2 1 380px;min-width:0;font-size:clamp(28px,3.4vw,50px);line-height:1.15;font-weight:600;letter-spacing:-0.03em"><sc-for list="{{s.words}}" as="w" hint-placeholder-count="3"><span class="fw"><span class="l1"><sc-for list="{{w.letters}}" as="l" hint-placeholder-count="6"><span class="ch" style="transition-delay:{{l.d}}">{{l.c}}</span></sc-for></span><span class="l2" aria-hidden="true"><sc-for list="{{w.letters}}" as="l" hint-placeholder-count="6"><span class="ch c2" data-c="{{l.c}}" style="transition-delay:{{l.d}}"></span></sc-for></span></span></sc-for></h3>
-        <span style="flex:2 1 300px;min-width:0;font-size:17px;line-height:1.5;color:#000000">{{s.desc}}</span>
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 40px"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      <a href="{{s.href}}" class="row" style="display:grid;grid-template-columns:72px minmax(0,1fr) 40px;align-items:center;gap:10px 32px;padding:34px 0;border-top:1.5px solid #000000;opacity:1">
+        <span class="d" style="grid-column:1;grid-row:1;align-self:start;padding-top:calc((clamp(28px,3.4vw,50px) * 1.15 - 22px) / 2);font-size:18px;line-height:22px;font-weight:600;color:#000000">{{s.n}}</span>
+        <h3 class="d" style="margin:0;grid-column:2;grid-row:1;min-width:0;font-size:clamp(28px,3.4vw,50px);line-height:1.15;font-weight:600;letter-spacing:-0.03em"><sc-for list="{{s.words}}" as="w" hint-placeholder-count="3"><span class="fw"><span class="l1"><sc-for list="{{w.letters}}" as="l" hint-placeholder-count="6"><span class="ch" style="transition-delay:{{l.d}}">{{l.c}}</span></sc-for></span><span class="l2" aria-hidden="true"><sc-for list="{{w.letters}}" as="l" hint-placeholder-count="6"><span class="ch c2" data-c="{{l.c}}" style="transition-delay:{{l.d}}"></span></sc-for></span></span></sc-for></h3>
+        <span style="grid-column:2;grid-row:2;min-width:0;max-width:760px;font-size:17px;line-height:1.5;color:#000000">{{s.desc}}</span>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="rarr" style="grid-column:3;grid-row:1/3;align-self:center"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
       </a>
     </sc-for>
     <div style="border-top:1.5px solid #000000"></div>
@@ -522,7 +524,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FE6F49","options":["#FE6F49","#FFD2C8"]},"$preview":{"width":1440,"height":7400}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FE6F49","options":["#FE6F49","#FFD2C8"]},"$preview":{"width":1440,"height":7530}}'>
 class Component extends DCLogic {
   componentDidMount() {
     try { if (this.vid && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.vid.removeAttribute('autoplay'); this.vid.pause(); this.setState({ vidPaused: true }); } } catch (e) {}
