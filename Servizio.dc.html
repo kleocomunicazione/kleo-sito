@@ -226,6 +226,7 @@ section[id]{scroll-margin-top:96px}
 .ts-ol{list-style:none;margin:0;padding:0}
 @media (max-width:900px){.ts-ol{grid-template-columns:minmax(0,1fr)!important}}
 .ts-pkc{min-height:340px}
+@media (min-width:1101px){.ts-wide{grid-column:span 2}}
 .ts-pkh{font-size:clamp(28px,2.6vw,44px)}
 @media (max-width:1100px){.ts-pkh{font-size:clamp(30px,8vw,48px)}}
 .ts-end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px}
@@ -268,6 +269,12 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 .hdr.sc{box-shadow:none}
 .hdr::after{content:"";position:absolute;left:0;right:0;top:100%;height:22px;pointer-events:none;border-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,0)) fill 0/0/0 100vmax;opacity:0;transition:opacity .35s cubic-bezier(.2,.7,.2,1)}
 .hdr.sc::after{opacity:1}
+/* accessibilità: salto al contenuto e focus da tastiera uniforme */
+.skip{position:absolute;left:16px;top:-80px;z-index:10001;background:#000000;color:#FCF7F4;padding:14px 22px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none}
+.skip:focus{top:16px}
+main:focus{outline:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FE6F49;outline-offset:3px;box-shadow:0 0 0 2px #FCF7F4,0 0 0 4px #000000}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </helmet>
 
@@ -275,6 +282,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 <div class="cur" ref="{{curRef}}" aria-hidden="true"><span class="dot"></span></div>
 
 <!-- NAV -->
+<a href="#contenuto" class="skip">Salta al contenuto</a>
 <header class="hdr" style="position:sticky;top:0;z-index:60">
   <a href="/" class="hlogo"><svg viewBox="150 70 780 262" style="display:block;height:38px;width:auto" role="img" aria-label="Kleo, torna alla home"><path fill="currentColor" d="M156.35,326.23V77.46h45.49v95.96l91.34-95.96h55.09l-111.95,117.28,4.62,5.69c10.31-4.98,20.26-7.460,29.85-7.46,30.21,0,46.91,12.79,57.93,40.87l37.32,92.4h-48.69l-27.72-70.37c-12.44-32.34-26.3-44.07-49.4-44.07-10.66,0-22.03,4.62-33.05,13.5l-5.33,5.69v95.24h-45.49Z"></path><path fill="currentColor" d="M570.03,299.94c19.9,0,37.32-13.5,41.58-33.05h46.91c-8.880,36.61-43.71,62.9-87.07,62.9-53.66,0-94.18-40.16-94.18-92.4s41.23-92.4,93.11-92.4,91.33,39.45,91.33,91.69v9.6h-137.89c2.49,32.34,20.61,53.66,46.2,53.66ZM525.25,216.42h88.14c-4.98-24.88-18.12-41.58-41.94-41.58s-40.51,15.99-46.2,41.58Z"></path><path fill="currentColor" d="M868.91,237.39c0,54.37-39.45,92.4-95.24,92.4s-94.53-38.03-94.53-92.4,39.45-92.4,95.24-92.4,94.53,38.030,94.53,92.4ZM822,239.52v-4.26c0-36.25-19.19-60.42-47.98-60.42s-47.98,24.17-47.98,60.42v4.26c0,35.89,19.19,60.42,47.98,60.42s47.98-24.52,47.98-60.42Z"></path><path fill="#FE6F49" d="M403.61,124.47c0,26.41-14.13,26.41-14.13,52.82s14.13,26.41,14.13,52.81-14.13,26.4-14.13,52.81c0,23.65,7.72,25.63,12.51,44.56h47.1c-.1-17.38-11.49-20.35-14.82-43.8-3.72-26.21,14.08-27.17,14.08-53.58s-14.13-26.41-14.13-52.81,14.13-26.4,14.13-52.81c0-24.49-8.27-25.74-13.01-46.62h-46.46c-.25,19.51,14.73,22.85,14.73,46.63Z"></path><path fill="#FE6F49" d="M901.44,282.72c13.51,0,22.210,8.7,22.21,21.91s-8.71,22.21-22.21,22.21-22.21-8.7-22.21-22.21,9-21.910,22.21-21.91Z"></path></svg></a>
   <nav class="hnav" aria-label="Menu principale">
@@ -286,6 +294,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
   </nav>
   <a href="/contatti" class="btn lt hcta" style="background:{{accent}};color:#000000;padding:13px 22px 13px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Contattaci<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </header>
+<main id="contenuto" tabindex="-1">
 
 <!-- TITOLO -->
 <section style="padding:32px 48px 0">
@@ -309,7 +318,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
     <div class="sec" style="display:flex;flex-wrap:wrap;gap:24px 48px;font-size:18px;line-height:1.55;color:#000000">
       <sc-for list="{{intro}}" as="p" hint-placeholder-count="2"><p style="margin:0;flex:1 1 320px">{{p.t}}</p></sc-for>
     </div>
-    <sc-if value="{{isTs}}" hint-placeholder-val="{{false}}"><a href="/contatti" class="btn dk" style="margin-top:40px;background:#000000;color:#FCF7F4;padding:18px 32px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px">{{tsBtn}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
+    <sc-if value="{{isTs}}" hint-placeholder-val="{{false}}"><a href="/contatti" class="btn dk" style="margin-top:40px;background:#000000;color:#FCF7F4;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px">{{tsBtn}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
   </div>
 </section>
 
@@ -375,7 +384,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
       <p class="pl-lbl" style="color:#FFD2C8">Una campagna vinta · Caso studio</p>
       <h3 class="d" style="margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;font-weight:600;letter-spacing:-0.035em">Elezioni comunali di Assisi 2025</h3>
       <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">La comunicazione di una lista civica in un testa a testa tra due coalizioni. Sappiamo cosa serve quando il tempo è poco e la posta è alta.</p>
-      <a href="/progetti-assisi" class="btn dk" style="align-self:flex-start;margin-top:8px;background:{{accent}};color:#000000;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Leggi il caso<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/progetti-assisi" class="btn dk" style="align-self:flex-start;margin-top:8px;background:{{accent}};color:#000000;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Leggi il caso<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
     <div class="pl-stats">
       <div style="border-top:1.5px solid #FCF7F4;padding-top:18px"><p class="d" style="font-size:clamp(44px,4.4vw,64px);line-height:1;font-weight:600;letter-spacing:-0.03em">1.657</p><p style="margin-top:10px;font-size:16px;line-height:1.4">voti alla lista</p></div>
@@ -397,7 +406,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
       <p class="pl-lbl">Lavoro continuativo</p>
       <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Al fianco degli eletti, anche dopo il voto.</h3>
       <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">Seguiamo con continuità eletti e amministratori del territorio: la comunicazione non finisce il giorno dello spoglio, ma accompagna tutto il mandato.</p>
-      <a href="/team" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Conosci il team<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/team" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Conosci il team<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </article>
   </div>
 </section>
@@ -410,13 +419,13 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
       <p class="pl-lbl">Per candidati, liste ed eletti</p>
       <h3 class="d" style="margin:0;font-size:clamp(32px,3.4vw,50px);line-height:1;font-weight:600;letter-spacing:-0.03em">Comunicazione politica</h3>
       <p style="margin:0 0 12px;font-size:18px;line-height:1.55;max-width:520px">Strategia, campagna, social, ufficio stampa, video e media training: tutto quello che serve per farsi scegliere e, una volta eletti, per raccontare il proprio lavoro.</p>
-      <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Parliamo della tua campagna<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Parliamo della tua campagna<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </article>
     <article class="pl-audc">
       <p class="pl-lbl">Per enti e amministrazioni</p>
       <h3 class="d" style="margin:0;font-size:clamp(32px,3.4vw,50px);line-height:1;font-weight:600;letter-spacing:-0.03em">Comunicazione istituzionale</h3>
       <p style="margin:0 0 12px;font-size:18px;line-height:1.55;max-width:520px">Piani di comunicazione, campagne di pubblica utilità, gestione dei canali dell’ente e rendicontazione di mandato.</p>
-      <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Contattaci<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:#000000;color:#FCF7F4;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Contattaci<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </article>
   </div>
 </section>
@@ -475,7 +484,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
         <h3 class="d" style="margin:0;font-size:clamp(40px,4.2vw,64px);line-height:.95;font-weight:600;letter-spacing:-0.035em">{{k.nome}}</h3>
         <p style="margin:0;font-size:18px;line-height:1.5">{{k.testo}}</p>
         <ul><sc-for list="{{k.voci}}" as="x" hint-placeholder-count="3"><li>{{x.t}}</li></sc-for></ul>
-        <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:{{k.bbg}};color:{{k.bfg}};padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">{{k.btn}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <a href="/contatti" class="btn dk" style="margin-top:auto;align-self:flex-start;background:{{k.bbg}};color:{{k.bfg}};padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">{{k.btn}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
       </article>
     </sc-for>
   </div>
@@ -566,7 +575,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
       <p class="gr">Dal latino <em lang="la">voluntas</em>, volontà.</p>
       <p class="kl">Chi fa volontariato sceglie, non si sacrifica.</p>
     </article>
-    <article class="pl-word" style="background:#FFD2C8;color:#000000">
+    <article class="pl-word ts-wide" style="background:#FFD2C8;color:#000000">
       <p class="gk"><em lang="grc-Latn">Koinonía</em></p>
       <p class="gr">Dal greco <span lang="grc">κοινωνία</span>, mettere in comune, partecipare.</p>
       <p class="kl">Una comunità che partecipa nel tempo, non un pubblico da allarmare.</p>
@@ -581,7 +590,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
     <div style="flex:3 1 560px;min-width:0">
       <h2 class="d pl-h2 ts-h2" style="margin-bottom:36px">Lo stesso metodo della comunicazione politica</h2>
       <p style="margin:0 0 36px;font-size:clamp(22px,2.4vw,32px);line-height:1.2;font-weight:500;letter-spacing:-0.015em">Per Aristotele la <em lang="grc-Latn">pólis</em>, la città, era essa stessa una <em lang="grc-Latn">koinonía</em>: una comunità di partecipazione. Da questa idea nascono entrambe le aree di Kleo. Il metodo è lo stesso: ascoltare un territorio, costruire una reputazione fondata sui fatti (il <em lang="grc-Latn">kléos</em> dei greci, ciò che si dice di qualcuno) e parlare a una comunità. Cambia l’obiettivo: non il consenso elettorale, ma la fiducia e la partecipazione intorno a una causa.</p>
-      <a href="/comunicazione-politica" class="btn lt" style="border:1.5px solid #000000;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px"><dc-import name="IconaServizio" slug="politica" size="20" color="currentColor" hint-size="20px,20px"></dc-import>Comunicazione politica e istituzionale<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/comunicazione-politica" class="btn lt" style="border:1.5px solid #000000;padding:13px 26px;border-radius:999px;font-weight:600;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px"><dc-import name="IconaServizio" slug="politica" size="20" color="currentColor" hint-size="20px,20px"></dc-import>Comunicazione politica &amp; istituzionale<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
 </section>
@@ -663,7 +672,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
       <p class="pl-lbl" style="color:#FFD2C8">Brand identity · Social media · Web design · Assisi (PG)</p>
       <h3 class="d" style="margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;font-weight:600;letter-spacing:-0.035em">RE.VER</h3>
       <p style="margin:0;font-size:18px;line-height:1.55;max-width:620px">RE.VER è un’associazione che aiuta persone in condizioni di fragilità a costruirsi un lavoro e un’impresa, partendo da Assisi. Partiva da zero, senza una presenza online: ne abbiamo costruito la comunicazione, dall’identità visiva ai social fino al sito.</p>
-      <a href="/progetti" class="btn dk" style="align-self:flex-start;margin-top:8px;background:{{accent}};color:#000000;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Vedi il progetto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a href="/progetti#rever" class="btn dk" style="align-self:flex-start;margin-top:8px;background:{{accent}};color:#000000;padding:16px 30px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Vedi il progetto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
 </section>
@@ -692,7 +701,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 <section style="padding:0 48px 112px">
   <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px">Altri servizi</p>
   <div style="display:flex;flex-wrap:wrap;gap:12px">
-    <sc-for list="{{altri}}" as="a" hint-placeholder-count="5"><a href="{{a.pagina}}" class="btn lt" style="border:1.5px solid #000000;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px"><dc-import name="IconaServizio" slug="{{a.slug}}" size="20" color="currentColor" hint-size="20px,20px"></dc-import>{{a.nome}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-for>
+    <sc-for list="{{altri}}" as="a" hint-placeholder-count="5"><a href="{{a.pagina}}" class="btn lt" style="border:1.5px solid #000000;padding:13px 26px;border-radius:999px;font-weight:600;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px"><dc-import name="IconaServizio" slug="{{a.slug}}" size="20" color="currentColor" hint-size="20px,20px"></dc-import>{{a.nome}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-for>
   </div>
 </section>
 
@@ -720,16 +729,18 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 </sc-if>
 
 <!-- FOOTER -->
+</main>
+
 <footer style="background:#000000;color:#FCF7F4;padding:72px 48px 40px;overflow:hidden">
   <div style="display:flex;flex-wrap:wrap;gap:40px 64px;font-size:16px;line-height:1.55">
     <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Roma</p><p style="margin:0">Via Flaminia, 158<br>00196 Roma (RM)</p></div>
     <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Assisi</p><p style="margin:0">Viale dei Pini, 32<br>06081 Assisi (PG)</p></div>
-    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Scrivici</p><p style="margin:0"><a href="mailto:info@kleocomunicazione.it">info@kleocomunicazione.it</a><br><a href="https://www.kleocomunicazione.it">www.kleocomunicazione.it</a></p></div>
-    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Social</p><p style="margin:0"><a href="https://www.instagram.com/kleocomunicazione/">Instagram</a><br><a href="https://www.linkedin.com/company/kleocomunicazione/">LinkedIn</a><br><a href="https://www.facebook.com/profile.php?id=61587186822650">Facebook</a></p></div>
+    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Scrivici</p><p style="margin:0"><a href="mailto:info@kleocomunicazione.it">info@kleocomunicazione.it</a><br>www.kleocomunicazione.it</p></div>
+    <div style="flex:1 1 220px"><p style="margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#FFD2C8">Social</p><p style="margin:0"><a href="https://www.instagram.com/kleocomunicazione/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.linkedin.com/company/kleocomunicazione/" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://www.facebook.com/profile.php?id=61587186822650" target="_blank" rel="noopener">Facebook</a></p></div>
   </div>
   <p style="margin:56px 0 32px;line-height:0;color:#FCF7F4"><svg viewBox="150 70 780 262" style="display:block;width:100%;height:auto" role="img" aria-label="Kleo"><path fill="currentColor" d="M156.35,326.23V77.46h45.49v95.96l91.34-95.96h55.09l-111.95,117.28,4.62,5.69c10.31-4.98,20.26-7.460,29.85-7.46,30.21,0,46.91,12.79,57.93,40.87l37.32,92.4h-48.69l-27.72-70.37c-12.44-32.34-26.3-44.07-49.4-44.07-10.66,0-22.03,4.62-33.05,13.5l-5.33,5.69v95.24h-45.49Z"></path><path fill="currentColor" d="M570.03,299.94c19.9,0,37.32-13.5,41.58-33.05h46.91c-8.880,36.61-43.71,62.9-87.07,62.9-53.66,0-94.18-40.16-94.18-92.4s41.23-92.4,93.11-92.4,91.33,39.45,91.33,91.69v9.6h-137.89c2.49,32.34,20.61,53.66,46.2,53.66ZM525.25,216.42h88.14c-4.98-24.88-18.12-41.58-41.94-41.58s-40.51,15.99-46.2,41.58Z"></path><path fill="currentColor" d="M868.91,237.39c0,54.37-39.45,92.4-95.24,92.4s-94.53-38.03-94.53-92.4,39.45-92.4,95.24-92.4,94.53,38.030,94.53,92.4ZM822,239.52v-4.26c0-36.25-19.19-60.42-47.98-60.42s-47.98,24.17-47.98,60.42v4.26c0,35.89,19.19,60.42,47.98,60.42s47.98-24.52,47.98-60.42Z"></path><path fill="#FE6F49" d="M403.61,124.47c0,26.41-14.13,26.41-14.13,52.82s14.13,26.41,14.13,52.81-14.13,26.4-14.13,52.81c0,23.65,7.72,25.63,12.51,44.56h47.1c-.1-17.38-11.49-20.35-14.82-43.8-3.72-26.21,14.08-27.17,14.08-53.58s-14.13-26.41-14.13-52.81,14.13-26.4,14.13-52.81c0-24.49-8.27-25.74-13.01-46.62h-46.46c-.25,19.51,14.73,22.85,14.73,46.63Z"></path><path fill="#FE6F49" d="M901.44,282.72c13.51,0,22.210,8.7,22.21,21.91s-8.71,22.21-22.21,22.21-22.21-8.7-22.21-22.21,9-21.910,22.21-21.91Z"></path></svg></p>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:13px;color:#FFD2C8;border-top:1px solid rgba(252,247,244,.3);padding-top:24px">
-    <span>© 2026 Kleo è un marchio di K Venture S.r.l. · Via Flaminia 158, 00196 Roma · P.IVA 15515291001 · Tutti i diritti riservati.</span>
+    <span>© 2026 Kleo è un marchio di K Venture S.r.l. · Via Flaminia, 158 – 00196 Roma · P.IVA 15515291001 · Tutti i diritti riservati.</span>
     <span style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="/privacy">Informativa sulla privacy</a><a href="/accessibilita">Dichiarazione di accessibilità</a><a href="/note-legali">Note legali</a></span>
   </div>
 </footer>
