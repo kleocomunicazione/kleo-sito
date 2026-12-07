@@ -220,10 +220,19 @@ section[id]{scroll-margin-top:96px}
 .pl-pkc ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.4}
 .pl-pkc li{display:flex;gap:12px;align-items:baseline}
 .pl-pkc li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor;transform:translateY(-1px)}
+.ts-h2{font-size:clamp(36px,4.6vw,68px);line-height:1;text-transform:uppercase}
+.pl-word .gr em{font-style:normal}
+.pl-word .gr span{font-style:normal}
+.ts-ol{list-style:none;margin:0;padding:0}
+@media (max-width:900px){.ts-ol{grid-template-columns:minmax(0,1fr)!important}}
+.ts-pkc{min-height:340px}
+.ts-pkh{font-size:clamp(28px,2.6vw,44px)}
+@media (max-width:1100px){.ts-pkh{font-size:clamp(30px,8vw,48px)}}
+.ts-end{text-align:center;display:flex;flex-direction:column;align-items:center;gap:40px}
 .pl-ads{background:#000000;color:#FCF7F4;border-radius:32px;padding:64px 56px;display:flex;flex-wrap:wrap;gap:40px 64px;align-items:flex-start}
 @supports (animation-timeline:view()){.pl-case,.pl-word,.pl-audc,.pl-fase,.pl-pkc,.pl-ads{animation:up linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%}}
 @media (prefers-reduced-motion:reduce){.pl-word,.pl-tempo,.pl-audc,.pl-fase,.pl-pkc,.pl-ads{animation:none!important}}
-@media (max-width:1100px){.pl-words,.pl-pk{grid-template-columns:minmax(0,1fr)}.pl-word,.pl-pkc{min-height:0}.pl-word .kl{margin-top:8px}}
+@media (max-width:1100px){.pl-words,.pl-pk{grid-template-columns:minmax(0,1fr)}.pl-word,.pl-pkc,.ts-pkc{min-height:0}.pl-word .kl{margin-top:8px}}
 @media (max-width:900px){
 .pl-cyc{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
 .pl-loop{display:none}
@@ -286,7 +295,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
       <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Servizio {{num}} / {{tot}}</p>
       <dc-import name="IconaServizio" slug="{{slug}}" size="120" color="#000000" live="{{ true }}" hint-size="120px,120px"></dc-import>
     </div>
-    <h1 class="d" style="margin:0;max-width:1120px;font-size:clamp(44px,6.6vw,100px);line-height:.95;font-weight:600;letter-spacing:-0.04em">{{nome}}</h1>
+    <h1 class="d" style="margin:0;max-width:1120px;font-size:clamp(44px,6.6vw,100px);line-height:.95;font-weight:600;letter-spacing:-0.04em">{{titolo}}</h1>
   </div>
 </section>
 
@@ -300,6 +309,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
     <div class="sec" style="display:flex;flex-wrap:wrap;gap:24px 48px;font-size:18px;line-height:1.55;color:#000000">
       <sc-for list="{{intro}}" as="p" hint-placeholder-count="2"><p style="margin:0;flex:1 1 320px">{{p.t}}</p></sc-for>
     </div>
+    <sc-if value="{{isTs}}" hint-placeholder-val="{{false}}"><a href="/contatti" class="btn dk" style="margin-top:40px;background:#000000;color:#FCF7F4;padding:18px 32px;border-radius:999px;font-weight:700;font-size:17px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px">{{tsBtn}}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></sc-if>
   </div>
 </section>
 
@@ -487,8 +497,180 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 </section>
 </sc-if>
 
+<sc-if value="{{isTs}}" hint-placeholder-val="{{false}}">
+<!-- TERZO SETTORE · LE TRAPPOLE CHE EVITIAMO -->
+<section style="padding:0 48px 128px">
+  <div style="margin-bottom:48px">
+    <h2 class="d pl-h2 ts-h2">Le trappole che evitiamo</h2>
+  </div>
+  <div class="pl-aud">
+    <article class="pl-audc">
+      <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Il pietismo</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">Immagini e parole che mostrano le persone solo come vittime. Possono muovere una donazione, ma non costruiscono fiducia e tolgono dignità a chi viene raccontato.</p>
+    </article>
+    <article class="pl-audc">
+      <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">L’emergenza perenne</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">Quando ogni messaggio è un appello urgente, il pubblico si abitua e smette di ascoltare.</p>
+    </article>
+    <article class="pl-audc">
+      <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">La subordinazione</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">L’ente si presenta come chi chiede (a donatori, istituzioni, grandi organizzazioni, piattaforme) invece che come chi fa e propone.</p>
+    </article>
+    <article class="pl-audc">
+      <h3 class="d" style="margin:0;font-size:clamp(28px,2.8vw,40px);line-height:1.05;font-weight:600;letter-spacing:-0.025em">Il linguaggio dei bandi</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:520px">Testi scritti per i finanziatori, difficili da leggere per tutti gli altri.</p>
+    </article>
+  </div>
+</section>
+
+<!-- TERZO SETTORE · I NOSTRI PRINCIPI -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d pl-h2 ts-h2">I nostri principi</h2>
+  </div>
+  <ol class="vgrid ts-ol" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px">
+    <sc-for list="{{tsPrincipi}}" as="v" hint-placeholder-count="5">
+      <li class="voce" style="min-width:0;border-top:1.5px solid #000000;padding:32px 0 52px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:14px"><dc-import name="IconaServizio" slug="terzo-settore" size="26" color="#FE6F49" hint-size="26px,26px"></dc-import><span class="d" style="font-size:18px;font-weight:600" aria-hidden="true">{{v.n}}</span></div>
+        <h3 class="d" style="margin:0;font-size:clamp(26px,2.6vw,38px);line-height:1.1;font-weight:600;letter-spacing:-0.025em">{{v.titolo}}</h3>
+        <p style="margin:0;max-width:600px;font-size:17px;line-height:1.55">{{v.testo}}</p>
+      </li>
+    </sc-for>
+  </ol>
+</section>
+
+<!-- TERZO SETTORE · LE PAROLE, ALLA RADICE -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;margin-bottom:48px">
+    <h2 class="d pl-h2 ts-h2" style="flex:1 1 560px;min-width:0">Le parole, alla radice</h2>
+    <p style="margin:0;flex:1 1 380px;min-width:0;font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:500;letter-spacing:-0.01em">Riportate alla loro origine, le parole del terzo settore descrivono già un altro modo di comunicare.</p>
+  </div>
+  <div class="pl-words">
+    <article class="pl-word" style="background:#FFD2C8;color:#000000">
+      <p class="gk">Comunità</p>
+      <p class="gr">Dal latino <em lang="la">communitas</em>; secondo l’etimologia più citata, da <em lang="la">cum</em> e <em lang="la">munus</em>, «dono, impegno».</p>
+      <p class="kl">Non c’è chi dà e chi riceve: ognuno porta qualcosa.</p>
+    </article>
+    <article class="pl-word" style="background:{{accent}};color:#000000">
+      <p class="gk">Solidarietà</p>
+      <p class="gr">Dal latino giuridico <em lang="la">in solidum</em>: rispondere insieme, ciascuno per l’intero.</p>
+      <p class="kl">Non è beneficenza dall’alto, ma un legame alla pari.</p>
+    </article>
+    <article class="pl-word" style="background:#000000;color:#FCF7F4">
+      <p class="gk">Advocacy</p>
+      <p class="gr">Dal latino <em lang="la">advocare</em>, chiamare accanto a sé chi parla per noi (da qui anche «avvocato»).</p>
+      <p class="kl">Significa dare voce a una causa davanti a tutti.</p>
+    </article>
+    <article class="pl-word" style="background:#FCF7F4;color:#000000;border:1.5px solid #000000">
+      <p class="gk">Volontariato</p>
+      <p class="gr">Dal latino <em lang="la">voluntas</em>, volontà.</p>
+      <p class="kl">Chi fa volontariato sceglie, non si sacrifica.</p>
+    </article>
+    <article class="pl-word" style="background:#FFD2C8;color:#000000">
+      <p class="gk"><em lang="grc-Latn">Koinonía</em></p>
+      <p class="gr">Dal greco <span lang="grc">κοινωνία</span>, mettere in comune, partecipare.</p>
+      <p class="kl">Una comunità che partecipa nel tempo, non un pubblico da allarmare.</p>
+    </article>
+  </div>
+</section>
+
+<!-- TERZO SETTORE · LO STESSO METODO DELLA COMUNICAZIONE POLITICA -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;gap:32px 64px">
+    <div style="flex:1 1 220px;min-width:0"><dc-import name="IconaServizio" slug="politica" size="72" color="#FE6F49" hint-size="72px,72px"></dc-import></div>
+    <div style="flex:3 1 560px;min-width:0">
+      <h2 class="d pl-h2 ts-h2" style="margin-bottom:36px">Lo stesso metodo della comunicazione politica</h2>
+      <p style="margin:0 0 36px;font-size:clamp(22px,2.4vw,32px);line-height:1.2;font-weight:500;letter-spacing:-0.015em">Per Aristotele la <em lang="grc-Latn">pólis</em>, la città, era essa stessa una <em lang="grc-Latn">koinonía</em>: una comunità di partecipazione. Da questa idea nascono entrambe le aree di Kleo. Il metodo è lo stesso: ascoltare un territorio, costruire una reputazione fondata sui fatti (il <em lang="grc-Latn">kléos</em> dei greci, ciò che si dice di qualcuno) e parlare a una comunità. Cambia l’obiettivo: non il consenso elettorale, ma la fiducia e la partecipazione intorno a una causa.</p>
+      <a href="/comunicazione-politica" class="btn lt" style="border:1.5px solid #000000;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px"><dc-import name="IconaServizio" slug="politica" size="20" color="currentColor" hint-size="20px,20px"></dc-import>Comunicazione politica e istituzionale<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- TERZO SETTORE · I SERVIZI IN QUATTRO FASI (stessa grafica del metodo della pagina politica) -->
+<section style="padding:0 48px 96px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px">
+    <h2 class="d pl-h2 ts-h2">I servizi</h2>
+    <p class="pl-lbl">4 fasi</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:24px 64px;margin-bottom:64px">
+    <p class="d" style="margin:0;flex:1 1 420px;font-size:clamp(28px,3vw,44px);line-height:1.05;font-weight:600;letter-spacing:-0.03em">Lavoriamo in quattro fasi, le stesse della nostra comunicazione politica e istituzionale.</p>
+  </div>
+  <div class="pl-cyc" role="list" aria-label="Le quattro fasi dei servizi">
+    <div class="pl-loop" aria-hidden="true"><span><em>si corregge la strategia in corsa</em></span></div>
+    <sc-for list="{{tsFasi}}" as="f" hint-placeholder-count="4">
+      <a href="#{{f.id}}" role="listitem" class="pl-step" style="grid-column:{{f.col}};background:{{f.bg}};color:{{f.fg}};border:{{f.bd}}"><span class="d" style="font-size:16px;font-weight:600">{{f.n}}</span><span class="d" style="font-size:clamp(26px,2.4vw,34px);line-height:1;font-weight:600;letter-spacing:-0.025em">{{f.nome}}</span><span style="margin-top:auto;font-size:15px;line-height:1.4">{{f.breve}}</span></a>
+      <sc-if value="{{f.arr}}" hint-placeholder-val="{{true}}"><span class="pl-arr" style="grid-column:{{f.acol}}" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+    </sc-for>
+  </div>
+  <p class="pl-loopm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>Dopo la misura, si corregge la strategia in corsa.</p>
+</section>
+
+<section style="padding:0 48px 128px">
+  <sc-for list="{{tsFasi}}" as="f" hint-placeholder-count="4">
+    <div class="pl-fase" id="{{f.id}}">
+      <div class="pl-fh">
+        <p class="d" style="margin:0 0 10px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:12px"><span style="width:14px;height:14px;border-radius:50%;background:{{accent}};display:inline-block"></span>Fase {{f.n}}</p>
+        <h3 class="d" style="margin:0;font-size:clamp(40px,4.6vw,68px);line-height:.95;font-weight:600;letter-spacing:-0.035em">{{f.nome}}</h3>
+      </div>
+      <div class="pl-svc">
+        <sc-for list="{{f.servizi}}" as="v" hint-placeholder-count="2">
+          <div style="min-width:0;display:flex;flex-direction:column;gap:12px">
+            <dc-import name="IconaServizio" slug="terzo-settore" size="24" color="#FE6F49" hint-size="24px,24px"></dc-import>
+            <h4 class="d" style="margin:0;font-size:clamp(22px,2vw,28px);line-height:1.1;font-weight:600;letter-spacing:-0.02em">{{v.titolo}}</h4>
+            <p style="margin:0;font-size:17px;line-height:1.55">{{v.testo}}</p>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-for>
+</section>
+
+<!-- TERZO SETTORE · TRE PACCHETTI -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d pl-h2 ts-h2">Tre pacchetti</h2>
+  </div>
+  <div class="pl-pk">
+    <sc-for list="{{tsPacchetti}}" as="k" hint-placeholder-count="3">
+      <article class="pl-pkc ts-pkc" style="background:{{k.bg}};color:{{k.fg}}">
+        <p class="pl-lbl">Pacchetto {{k.n}}</p>
+        <h3 class="d ts-pkh" style="margin:0;line-height:.95;font-weight:600;letter-spacing:-0.035em">{{k.nome}}</h3>
+        <p style="margin:0;font-size:18px;line-height:1.5">{{k.testo}}</p>
+      </article>
+    </sc-for>
+  </div>
+</section>
+
+<!-- TERZO SETTORE · COME RACCONTIAMO LE PERSONE -->
+<section style="padding:0 48px 128px">
+  <div style="display:flex;flex-wrap:wrap;gap:32px 64px">
+    <div style="flex:1 1 220px;min-width:0"><h2 class="d pl-h2 ts-h2">Come raccontiamo le persone</h2></div>
+    <ul style="flex:1 1 560px;min-width:0;list-style:none;margin:0;padding:0;border-top:1.5px solid #000000">
+      <li style="display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1.5px solid #000000"><span style="padding-top:4px"><dc-import name="IconaServizio" slug="terzo-settore" size="24" color="#FE6F49" hint-size="24px,24px"></dc-import></span><span style="min-width:0;font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:500;letter-spacing:-0.01em">Le mostriamo mentre fanno, scelgono, parlano: mai solo nel momento del bisogno.</span></li>
+      <li style="display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1.5px solid #000000"><span style="padding-top:4px"><dc-import name="IconaServizio" slug="terzo-settore" size="24" color="#FE6F49" hint-size="24px,24px"></dc-import></span><span style="min-width:0;font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:500;letter-spacing:-0.01em">Nessuna storia senza il consenso della persona raccontata; per i minori, nessun volto riconoscibile.</span></li>
+      <li style="display:flex;gap:18px;align-items:flex-start;padding:24px 0;border-bottom:1.5px solid #000000"><span style="padding-top:4px"><dc-import name="IconaServizio" slug="terzo-settore" size="24" color="#FE6F49" hint-size="24px,24px"></dc-import></span><span style="min-width:0;font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:500;letter-spacing:-0.01em">Ogni numero d’impatto è verificato con l’ente prima della pubblicazione.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TERZO SETTORE · CON CHI ABBIAMO LAVORATO -->
+<section style="padding:0 48px 128px">
+  <div style="margin-bottom:48px">
+    <h2 class="d pl-h2 ts-h2">Con chi abbiamo lavorato</h2>
+  </div>
+  <div class="pl-case">
+    <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <p class="pl-lbl" style="color:#FFD2C8">Brand identity · Social media · Web design · Assisi (PG)</p>
+      <h3 class="d" style="margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;font-weight:600;letter-spacing:-0.035em">RE.VER</h3>
+      <p style="margin:0;font-size:18px;line-height:1.55;max-width:620px">RE.VER è un’associazione che aiuta persone in condizioni di fragilità a costruirsi un lavoro e un’impresa, partendo da Assisi. Partiva da zero, senza una presenza online: ne abbiamo costruito la comunicazione, dall’identità visiva ai social fino al sito.</p>
+      <a href="/progetti" class="btn dk" style="align-self:flex-start;margin-top:8px;background:{{accent}};color:#000000;padding:15px 26px;border-radius:999px;font-weight:700;font-size:16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px">Vedi il progetto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+  </div>
+</section>
+</sc-if>
+
 <!-- COSA FACCIAMO -->
-<sc-if value="{{notPol}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{notSpecial}}" hint-placeholder-val="{{false}}">
 <section style="padding:0 48px 128px">
   <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
     <h2 class="d" style="margin:0;font-size:clamp(44px,6vw,88px);line-height:.95;font-weight:600;letter-spacing:-0.04em">COSA FACCIAMO</h2>
@@ -515,6 +697,7 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
 </section>
 
 <!-- CTA -->
+<sc-if value="{{notTs}}" hint-placeholder-val="{{true}}">
 <section style="background:{{accent}};color:#000000;padding:112px 48px;border-radius:36px 36px 0 0">
   <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px 64px">
     <h2 class="d" style="margin:0;flex:1 1 560px;min-width:0;font-size:clamp(40px,5.2vw,80px);line-height:1;font-weight:600;letter-spacing:-0.04em">{{ctaTitolo}}</h2>
@@ -525,6 +708,16 @@ a.vis{display:inline-flex;align-items:center;min-height:44px}
     </div>
   </div>
 </section>
+</sc-if>
+<sc-if value="{{isTs}}" hint-placeholder-val="{{false}}">
+<!-- TERZO SETTORE · CHIUSURA E INVITO FINALE -->
+<section style="background:{{accent}};color:#000000;padding:112px 48px;border-radius:36px 36px 0 0">
+  <div class="ts-end">
+    <p class="d" style="margin:0;max-width:1100px;font-size:clamp(34px,4.6vw,68px);line-height:1.05;font-weight:600;letter-spacing:-0.035em">Perché la solidarietà, alla radice, non è beneficenza: è rispondere insieme.</p>
+    <a href="/contatti" class="btn dk" style="background:#000000;color:#FCF7F4;padding:20px 40px;border-radius:999px;font-weight:700;font-size:18px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px">{{tsBtn}}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FCF7F4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+</section>
+</sc-if>
 
 <!-- FOOTER -->
 <footer style="background:#000000;color:#FCF7F4;padding:72px 48px 40px;overflow:hidden">
@@ -635,6 +828,13 @@ class Component extends DCLogic {
         ctaTitolo: "Partiamo da una Mappatura.",
         ctaTesto: "Ascoltiamo il territorio, analizziamo la comunicazione attuale e ne parliamo insieme in un incontro di restituzione: è il modo più semplice per capire da dove partire.",
         ctaBtn: "Richiedi una Mappatura" },
+      { slug: "terzo-settore", pagina: "/terzo-settore",
+        nome: "Comunicazione per il terzo settore",
+        titolo: "Non raccontiamo vittime. Raccontiamo comunità.",
+        intro: ["Comunicazione per il terzo settore: diamo forza a chi cambia le cose.",
+          "Associazioni, fondazioni, cooperative e ONG conoscono i territori, costruiscono servizi e cambiano la vita delle persone. Meritano una comunicazione all’altezza di quello che fanno, che parli alla pari con cittadini, istituzioni e partner.",
+          "Spesso, invece, il terzo settore viene raccontato con le parole della compassione: emergenze, appelli, persone ridotte a vittime. È una comunicazione che chiede, e che mette chi lavora sul campo un passo indietro rispetto a chi decide. Per noi la comunicazione è una leva di forza per l’ente, non una richiesta d’aiuto."],
+        voci: [], ctaTitolo: "", ctaTesto: "" },
       { slug: "digitale", pagina: "/social-media",
         nome: "Comunicazione digitale & social media",
         intro: ["Essere presenti sui social non è lo stesso che comunicare. La differenza sta nella strategia: sapere cosa dire, a chi, su quale canale e con quale continuità.", "Gestiamo la presenza digitale di aziende, professionisti e istituzioni con un approccio editoriale strutturato — non contenuti a caso, ma una comunicazione coerente con l’identità e gli obiettivi del cliente."],
@@ -732,6 +932,48 @@ class Component extends DCLogic {
         ctaTesto: "Raccontaci il progetto: ti offriamo una prima call conoscitiva gratuita per capire insieme cosa ha più senso produrre." }
     ];
 
+    // ---- Comunicazione per il terzo settore: testi del documento «Kleo – Pagina Comunicazione per il terzo settore» ----
+    const TS_PRINCIPI = [
+      { titolo: 'Dignità', testo: 'Le persone sono protagoniste, non casi da mostrare: le raccontiamo con la loro voce, le loro scelte e il loro consenso.' },
+      { titolo: 'Risultati, non appelli', testo: 'Comunichiamo ciò che è cambiato grazie al lavoro dell’ente, con fatti e numeri verificati.' },
+      { titolo: 'Alla pari', testo: 'L’ente parla da interlocutore di istituzioni, imprese e grandi organizzazioni: propone alleanze, non chiede favori.' },
+      { titolo: 'Comunità', testo: 'Il pubblico non è un portafoglio, ma una comunità da coinvolgere: volontari, cittadini, partner.' },
+      { titolo: 'Continuità', testo: 'La reputazione si costruisce nel tempo, non solo durante una raccolta fondi.' }
+    ];
+    // stesse quattro fasi (e stessi colori) del metodo della pagina politica; «breve» riassume i servizi della fase
+    const TS_FASI = [
+      { id: 'ts-ascoltare', nome: 'Ascoltare', breve: 'comunità, comunicazione attuale', bg: '#FFD2C8', fg: '#000000', bd: '0',
+        servizi: [
+          { titolo: 'Ascolto della comunità', testo: 'Mappiamo chi ruota intorno all’ente (persone seguite, volontari, donatori, istituzioni, partner) e come lo percepisce.' },
+          { titolo: 'Analisi della comunicazione attuale', testo: 'Canali, messaggi e tono; cosa funziona e cosa scivola nel pietismo o nel linguaggio dei bandi.' }
+        ] },
+      { id: 'ts-costruire', nome: 'Costruire', breve: 'identità, racconto dell’impatto', bg: '#FE6F49', fg: '#000000', bd: '0',
+        servizi: [
+          { titolo: 'Identità e posizionamento', testo: 'La missione in una frase, nome e linea grafica, tono di voce.' },
+          { titolo: 'Racconto dell’impatto', testo: 'Storie, numeri e prove di ciò che l’ente cambia, raccolti con il consenso delle persone.' }
+        ] },
+      { id: 'ts-comunicare', nome: 'Comunicare', breve: 'social, stampa, campagne, eventi, partner', bg: '#000000', fg: '#FCF7F4', bd: '0',
+        servizi: [
+          { titolo: 'Social e contenuti', testo: 'Piano editoriale, foto e video, gestione della community.' },
+          { titolo: 'Ufficio stampa', testo: 'Comunicati, rapporti con i media, presenza nel dibattito pubblico.' },
+          { titolo: 'Campagne di sensibilizzazione e advocacy', testo: 'Campagne su una causa, rivolte a cittadini e istituzioni.' },
+          { titolo: 'Comunicazione per la raccolta fondi', testo: 'Campagne che chiedono partecipazione mostrando risultati, non suscitando compassione.' },
+          { titolo: 'Eventi', testo: 'Incontri, presentazioni, serate di raccolta fondi.' },
+          { titolo: 'Relazioni con istituzioni e partner', testo: 'Presentazioni e dossier per partecipare a bandi, proporre partnership e dialogare con le aziende.' }
+        ] },
+      { id: 'ts-misurare', nome: 'Misurare', breve: 'risultati, bilancio sociale', bg: '#FCF7F4', fg: '#000000', bd: '1.5px solid #000000',
+        servizi: [
+          { titolo: 'Report dei risultati', testo: 'Cosa ha funzionato e quali correzioni fare in corsa.' },
+          { titolo: 'Rendicontazione e bilancio sociale', testo: 'Testi e impaginazione del bilancio sociale, per gli enti che lo redigono.' }
+        ] }
+    ];
+    // prezzi e durate non indicati finché non sono stabiliti
+    const TS_PACCHETTI = [
+      { nome: 'Mappatura', bg: '#FE6F49', fg: '#000000', testo: 'Ascolto della comunità e analisi della comunicazione attuale, con un incontro di restituzione.' },
+      { nome: 'Lancio o rilancio', bg: '#000000', fg: '#FCF7F4', testo: 'Identità, racconto dell’impatto e primi mesi di comunicazione.' },
+      { nome: 'Accompagnamento', bg: '#FFD2C8', fg: '#000000', testo: 'Canone mensile per social, ufficio stampa, campagne e rendicontazione.' }
+    ];
+
     // ---- Comunicazione politica: metodo in quattro fasi e pacchetti ----
     const FASI = [
       { id: 'fase-ascoltare', nome: 'Ascoltare', breve: 'territorio, stampa, social, persone', bg: '#FFD2C8', fg: '#000000', bd: '0',
@@ -780,13 +1022,19 @@ class Component extends DCLogic {
     const s = SERVIZI[i];
     return {
       curRef: (el) => { this.cur = el; }, accent: this.props.accent ?? '#FE6F49',
-      slug: s.slug, nome: s.nome, num: pad(i + 1), tot: pad(SERVIZI.length),
+      slug: s.slug, nome: s.nome, titolo: s.titolo || s.nome, num: pad(i + 1), tot: pad(SERVIZI.length),
       lead: s.intro[0], intro: s.intro.slice(1).map((t) => ({ t })),
       nVoci: pad(s.voci.length),
       voci: s.voci.map((v, k) => ({ n: pad(k + 1), titolo: v.titolo, testo: v.testo.map((t) => ({ t })) })),
       altri: SERVIZI.filter((x, k) => k !== i).map((x) => ({ slug: x.slug, nome: x.nome, pagina: x.pagina })),
       ctaTitolo: s.ctaTitolo, ctaTesto: s.ctaTesto, ctaBtn: s.ctaBtn || 'Parliamo del tuo progetto',
       isPol: s.slug === 'politica', notPol: s.slug !== 'politica',
+      isTs: s.slug === 'terzo-settore', notTs: s.slug !== 'terzo-settore',
+      notSpecial: s.slug !== 'politica' && s.slug !== 'terzo-settore',
+      tsBtn: 'Richiedete una Mappatura della vostra comunicazione',
+      tsPrincipi: TS_PRINCIPI.map((v, k) => Object.assign({}, v, { n: pad(k + 1) })),
+      tsFasi: TS_FASI.map((f, k) => Object.assign({}, f, { n: pad(k + 1), col: String(k * 2 + 1), acol: String(k * 2 + 2), arr: k < TS_FASI.length - 1 })),
+      tsPacchetti: TS_PACCHETTI.map((k, j) => Object.assign({}, k, { n: pad(j + 1) })),
       fasi: FASI.map((f, k) => Object.assign({}, f, { n: pad(k + 1), col: String(k * 2 + 1), acol: String(k * 2 + 2), arr: k < FASI.length - 1 })),
       pacchetti: PACCHETTI.map((k, j) => Object.assign({}, k, { n: pad(j + 1), voci: k.voci.map((t) => ({ t })) }))
     };

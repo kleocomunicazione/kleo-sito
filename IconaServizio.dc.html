@@ -38,6 +38,8 @@
 .isv.live .gd1,a:hover .isv .gd1,.svi:hover .isv .gd1,.voce:hover .isv .gd1,.ishow:hover .isv .gd1{animation:isv-orbit 6s ease-in-out infinite}
 .isv.live .gd2,a:hover .isv .gd2,.svi:hover .isv .gd2,.voce:hover .isv .gd2,.ishow:hover .isv .gd2{animation:isv-tilt2 6s ease-in-out infinite}
 .isv.live .gd3,a:hover .isv .gd3,.svi:hover .isv .gd3,.voce:hover .isv .gd3,.ishow:hover .isv .gd3{animation:isv-tilt 6s ease-in-out infinite}
+/* 7 · terzo settore: tre cerchi che si sovrappongono, mettere in comune (koinonía) */
+.isv.live .ts1,a:hover .isv .ts1,.svi:hover .isv .ts1,.voce:hover .isv .ts1,.ishow:hover .isv .ts1{animation:isv-spin 16s linear infinite}
 @keyframes isv-spin{to{transform:rotate(360deg)}}
 @keyframes isv-wave{0%{transform:scale(1);opacity:1}70%{transform:scale(1.22);opacity:0}71%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes isv-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14%)}}
@@ -66,12 +68,15 @@
 <sc-if value="{{isWeb}}" hint-placeholder-val="{{false}}">
 <svg viewBox="-50 -50 100 100"><rect class="a wd1" x="-46" y="-46" width="41" height="41" rx="10" fill="currentColor"></rect><rect class="a wd2" x="5" y="-46" width="41" height="41" rx="10" fill="currentColor"></rect><rect class="a wd3" x="-46" y="5" width="41" height="41" rx="10" fill="currentColor"></rect><rect class="a wd4" x="5" y="5" width="41" height="41" rx="10" fill="none" stroke="currentColor" stroke-width="8"></rect></svg>
 </sc-if>
+<sc-if value="{{isTer}}" hint-placeholder-val="{{false}}">
+<svg viewBox="-50 -50 100 100"><g class="a ts1" fill="none" stroke="currentColor" stroke-width="8"><circle cx="0" cy="0" r="40" stroke="none"></circle><circle cx="0" cy="-15" r="25"></circle><circle cx="-13" cy="7.5" r="25"></circle><circle cx="13" cy="7.5" r="25"></circle></g></svg>
+</sc-if>
 <sc-if value="{{isGra}}" hint-placeholder-val="{{false}}">
 <svg viewBox="-50 -50 100 100"><circle class="a gd1" cx="-20" cy="-20" r="24" fill="currentColor"></circle><rect class="a gd2" x="2" y="-12" width="42" height="42" fill="none" stroke="currentColor" stroke-width="8"></rect><path class="a gd3" d="M-44 46L-20 4 4 46Z" fill="currentColor"></path></svg>
 </sc-if>
 </span>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"slug":{"editor":"select","default":"politica","options":["politica","digitale","ufficio-stampa","branding","web-design","graphic-design"]},"size":{"editor":"number","default":96},"color":{"editor":"color","default":"#000000","options":["#000000","#FE6F49","#FCF7F4"]},"live":{"editor":"boolean","default":true},"$preview":{"width":120,"height":120}}'>
+<script type="text/x-dc" data-dc-script data-props='{"slug":{"editor":"select","default":"politica","options":["politica","terzo-settore","digitale","ufficio-stampa","branding","web-design","graphic-design"]},"size":{"editor":"number","default":96},"color":{"editor":"color","default":"#000000","options":["#000000","#FE6F49","#FCF7F4"]},"live":{"editor":"boolean","default":true},"$preview":{"width":120,"height":120}}'>
 class Component extends DCLogic {
   renderVals() {
     // Icone dei servizi. Il significato di ogni forma:
@@ -81,13 +86,15 @@ class Component extends DCLogic {
     //  branding        cornice e punto: la struttura dell'identità attorno a un'idea centrale
     //  web-design      griglia di moduli: un'architettura che si adatta a ogni schermo
     //  graphic-design  cerchio, quadrato, triangolo: le forme prime del linguaggio visivo
+    //  terzo-settore   tre cerchi che si sovrappongono: mettere in comune, una comunità che partecipa
     const slug = this.props.slug || 'politica';
     const live = this.props.live === true || this.props.live === 'true';
     const size = Number(this.props.size) || 96;
     return {
       cls: 'isv' + (live ? ' live' : ''), size, color: this.props.color || '#000000',
       isPol: slug === 'politica', isDig: slug === 'digitale', isUff: slug === 'ufficio-stampa',
-      isBra: slug === 'branding', isWeb: slug === 'web-design', isGra: slug === 'graphic-design'
+      isBra: slug === 'branding', isWeb: slug === 'web-design', isGra: slug === 'graphic-design',
+      isTer: slug === 'terzo-settore'
     };
   }
 }
