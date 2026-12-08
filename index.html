@@ -44,21 +44,17 @@
 <h1>Strategia, contenuto, design per istituzioni, aziende e professionisti che vogliono farsi ascoltare.</h1>
 <p>Parlaci del tuo progetto</p>
 <p>Guarda i progetti</p>
-<h2>01 — Chi siamo</h2>
-<p>Kleo</p>
-<p>un’agenzia</p>
+<h2>KLEO</h2>
+<p>01 — Chi siamo</p>
+<p>Affianchiamo istituzioni, aziende, professionisti, associazioni e candidati con comunicazione integrata, visione chiara e contenuti strategici.</p>
+<p>Affianchiamo</p>
+<p>istituzioni</p>
 <p>comunicazione</p>
-<p>integrata</p>
-<p>affianca</p>
-<p>realtà,</p>
-<p>organizzazioni</p>
-<p>professionisti</p>
+<p>integrata,</p>
 <p>visione</p>
 <p>chiara</p>
 <p>contenuti</p>
-<p>alto</p>
-<p>valore</p>
-<p>strategico.</p>
+<p>strategici.</p>
 <p>Collaboriamo con aziende, studi professionali, istituzioni e figure politiche nella costruzione di una presenza autorevole, coerente e riconoscibile, sia online che offline. La specializzazione nella comunicazione politica e istituzionale è uno dei principali elementi distintivi di Kleo.</p>
 <p>Con sede a Roma e Assisi, il team unisce esperienze maturate in campagne elettorali, redazioni giornalistiche, studi di design e agenzie digitali. Background differenti, un approccio condiviso: comunicazione concreta, credibile, capace di produrre risultati reali.</p>
 <h2>SERVIZI</h2>
@@ -92,8 +88,8 @@
 <p>Amministrazione &amp; operations</p>
 <h2>CLIENTI</h2>
 <p>04 — Chi ci ha scelto</p>
-<p>05 — Contatti</p>
-<h2>Parliamo del tuo progetto.</h2>
+<h2>CONTATTI</h2>
+<p>05 — Parliamo del tuo progetto</p>
 <p>Le idee migliori iniziano con un messaggio.</p>
 <p>La prima call conoscitiva è gratuita e ti aiuta già a capire da dove partire.</p>
 <p>Roma</p>
@@ -204,8 +200,20 @@ a:hover{opacity:.7}
 @media (prefers-reduced-motion:reduce){.tangle,.pdot,.rd{animation:none!important}.rd{stroke-dashoffset:0}.pdot{transform:scale(0)}}
 .w{display:inline-block;background:linear-gradient(var(--ac),var(--ac)) 0 90%/0% 36% no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
 .w:hover{background-size:100% 36%;transform:translateY(-4px) rotate(-1.5deg)}
-.about h2::after{content:"";display:block;height:2px;background:#000000;width:84px;margin-top:12px;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.about:hover h2::after{transform:none}
+/* Chi siamo: parola che ruota come un Rolodex (la vecchia si ribalta all'indietro, la nuova sale dal basso) */
+.rdx{display:inline-block;position:relative;perspective:600px;text-align:left;vertical-align:bottom;color:var(--ac);min-height:1.08em}
+.rdx .rw{display:inline-block;white-space:nowrap;transform-style:preserve-3d;backface-visibility:hidden}
+.rdx .rw.out{position:absolute;left:0;top:0;transform-origin:50% 0;animation:rdxOut .55s cubic-bezier(.5,0,.75,0) forwards}
+.rdx .rw.in{transform-origin:50% 100%;animation:rdxIn .6s cubic-bezier(.2,.8,.25,1) both}
+@keyframes rdxOut{to{transform:rotateX(90deg);opacity:0}}
+@keyframes rdxIn{from{transform:rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+.ab-l2{display:block}
+@media (max-width:640px){.chd{flex-direction:column;align-items:flex-start!important;gap:14px!important;margin-bottom:36px!important}}
+@media (max-width:900px){.ab-sp{display:none}}
+@media (max-width:640px){.rdx{display:block}}
+@media (prefers-reduced-motion:reduce){.rdx .rw.out{display:none}.rdx .rw.in{animation:none}}
+.about .ab-lb::after{content:"";display:block;height:2px;background:#000000;width:84px;margin-top:12px;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.about:hover .ab-lb::after{transform:none}
 .sec{transition:color .5s}
 .about:hover .sec{color:#000000!important}
 .cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
@@ -226,12 +234,12 @@ footer{padding-top:56px!important}
 #top{padding-top:24px!important;padding-bottom:56px!important}
 #top .hbar{margin-bottom:24px!important}
 #top .hv{border-radius:16px!important;margin-top:8px!important}
-.about{padding-top:40px!important;padding-bottom:48px!important}
+.about{padding-top:48px!important;padding-bottom:48px!important}
 .fc-serv{padding-bottom:48px!important}
 .svin{padding-top:48px!important}
 .row{padding:24px 0!important;gap:6px 12px!important;grid-template-columns:30px minmax(0,1fr) 28px!important}
 .row .rarr{width:28px;height:28px}
-.fc-con{padding-top:56px!important;padding-bottom:56px!important}
+.fc-con{padding-top:48px!important;padding-bottom:56px!important}
 }
 .row.tap{background:#FFD2C8}
 .fc-serv .row.tap{background:#FCF7F4}
@@ -240,7 +248,7 @@ footer{padding-top:56px!important}
 .row.tap .l1 .ch{transform:translateY(-100%)}
 .row.tap .l2 .ch{transform:none}
 .about.tap .w{background-size:100% 36%}
-.about.tap h2::after{transform:none}
+.about.tap .ab-lb::after{transform:none}
 .about.tap .sec{color:#000000!important}
 
 /* --- loader: un solo movimento continuo (pilotato da JS con Web Animations) --- */
@@ -268,7 +276,7 @@ footer{padding-top:56px!important}
 .tm .ph span{font-size:44px!important}
 .tm h3{font-size:19px!important}
 .fc-team{padding-top:48px!important;padding-bottom:48px!important}
-.fc-cli{padding-top:56px!important;padding-bottom:64px!important}
+.fc-cli{padding-top:48px!important;padding-bottom:64px!important}
 #top .cta{width:100%;margin-top:24px!important}
 #top .cta a{flex:1 1 auto;justify-content:center;padding-left:20px!important;padding-right:20px!important}
 }
@@ -402,17 +410,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 <!-- CHI SIAMO -->
 <span class="fmk" id="chi-siamo"></span>
-<section class="about fcard fc-chi" style="display:flex;flex-wrap:wrap;gap:32px 64px;padding:64px 48px 72px">
-  <div style="flex:1 1 220px;min-width:0">
-    <h2 class="d" style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase"><span aria-hidden="true">01 — </span>Chi siamo</h2>
+<section class="about fcard fc-chi" style="padding:72px 48px 72px">
+  <div class="chd" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d" style="margin:0;font-size:clamp(48px,7vw,104px);line-height:.95;font-weight:600;letter-spacing:-0.04em">KLEO</h2>
+    <p class="ab-lb" style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">01 — Chi siamo</p>
   </div>
+  <div style="display:flex;flex-wrap:wrap;gap:32px 64px">
+  <div class="ab-sp" style="flex:1 1 220px;min-width:0"></div>
   <div style="flex:3 1 560px;min-width:0">
-    <p class="d" style="margin: 0 0 40px; font-size: clamp(28px,3.4vw,48px); line-height: 1; font-weight: 500; letter-spacing: -0.025em; font-family: Open Sauce One"><span class="w">Kleo</span> <span class="w">è</span> <span class="w">un’agenzia</span> <span class="w">di</span> <span class="w">comunicazione</span> <span class="w">integrata</span> <span class="w">che</span> <span class="w">affianca</span> <span class="w">realtà,</span> <span class="w">organizzazioni</span> <span class="w">e</span> <span class="w">professionisti</span> <span class="w">con</span> <span class="w">una</span> <span class="w">visione</span> <span class="w">chiara</span> <span class="w">e</span> <span class="w">contenuti</span> <span class="w">ad</span> <span class="w">alto</span> <span class="w">valore</span> <span class="w">strategico.</span></p>
+    <p class="d ab-lead" style="margin: 0 0 40px; font-size: clamp(28px,3.4vw,48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; font-family: Open Sauce One"><span class="vh">Affianchiamo istituzioni, aziende, professionisti, associazioni e candidati con comunicazione integrata, visione chiara e contenuti strategici.</span><span aria-hidden="true"><span class="w">Affianchiamo</span> <span class="rdx" ref="{{rdxRef}}"></span><span class="ab-l2"><span class="w">con</span> <span class="w">comunicazione</span> <span class="w">integrata,</span> <span class="w">visione</span> <span class="w">chiara</span> <span class="w">e</span> <span class="w">contenuti</span> <span class="w">strategici.</span></span></span></p>
     <div class="sec" style="display:flex;flex-wrap:wrap;gap:32px 48px;font-size:18px;line-height:1.55;color:#000000">
       <p style="margin:0;flex:1 1 320px">Collaboriamo con aziende, studi professionali, istituzioni e figure politiche nella costruzione di una presenza autorevole, coerente e riconoscibile, sia online che offline. La specializzazione nella comunicazione politica e istituzionale è uno dei principali elementi distintivi di Kleo.</p>
       <p style="margin:0;flex:1 1 320px">Con sede a Roma e Assisi, il team unisce esperienze maturate in campagne elettorali, redazioni giornalistiche, studi di design e agenzie digitali. Background differenti, un approccio condiviso: comunicazione concreta, credibile, capace di produrre risultati reali.</p>
     </div>
   </div>
+</div>
 </section>
 
 
@@ -421,7 +433,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <span class="fmk" id="servizi"></span>
 <section class="fcard fc-serv" style="padding:0 0 96px">
 <div class="svin" style="padding:72px 48px 0">
-  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+  <div class="chd" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
     <h2 class="d" style="margin:0;font-size:clamp(48px,7vw,104px);line-height:.95;font-weight:600;letter-spacing:-0.04em">SERVIZI</h2>
     <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">02 — Cosa facciamo</p>
   </div>
@@ -442,7 +454,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 <!-- TEAM -->
 <span class="fmk" id="team"></span>
 <section class="fcard fc-team" style="padding:72px 48px 80px">
-  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+  <div class="chd" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
     <h2 class="d" style="margin:0;font-size:clamp(48px,7vw,104px);line-height:.95;font-weight:600;letter-spacing:-0.04em">IL TEAM</h2>
     <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">03 — Chi lavora al tuo progetto</p>
   </div>
@@ -452,8 +464,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 <!-- CLIENTI -->
 <span class="fmk" id="clienti"></span>
-<section class="fcard fc-cli" style="color:#FCF7F4;padding:80px 48px 96px">
-  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:56px">
+<section class="fcard fc-cli" style="color:#FCF7F4;padding:72px 48px 96px">
+  <div class="chd" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
     <h2 class="d" style="margin:0;font-size:clamp(48px,7vw,104px);line-height:.95;font-weight:600;letter-spacing:-0.04em">CLIENTI</h2>
     <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">04 — Chi ci ha scelto</p>
   </div>
@@ -474,12 +486,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 <!-- CONTATTI -->
 <span class="fmk" id="contatti"></span>
-<section class="fcard fc-con" style="color:#000000;padding:88px 48px">
+<section class="fcard fc-con" style="color:#000000;padding:72px 48px 88px">
+  <div class="chd" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:48px">
+    <h2 class="d" style="margin:0;font-size:clamp(48px,7vw,104px);line-height:.95;font-weight:600;letter-spacing:-0.04em">CONTATTI</h2>
+    <p style="margin:0;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">05 — Parliamo del tuo progetto</p>
+  </div>
   <div style="display:flex;flex-wrap:wrap;gap:56px 80px">
     <div style="flex:1 1 420px;min-width:0">
-      <p style="margin:0 0 28px;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">05 — Contatti</p>
-      <h2 class="d" style="margin:0;font-size:clamp(48px,6.4vw,96px);line-height:.95;font-weight:600;letter-spacing:-0.04em">Parliamo del tuo progetto.</h2>
-      <p class="d" style="margin:32px 0 0;font-size:clamp(22px,2.2vw,30px);line-height:1.2;font-weight:500;letter-spacing:-0.015em">Le idee migliori iniziano con un messaggio.</p>
+      <p class="d" style="margin:0;font-size:clamp(22px,2.2vw,30px);line-height:1.2;font-weight:500;letter-spacing:-0.015em">Le idee migliori iniziano con un messaggio.</p>
       <p style="margin:24px 0 0;font-size:18px;line-height:1.5;max-width:420px">La prima call conoscitiva è gratuita e ti aiuta già a capire da dove partire.</p>
     </div>
     <form class="f" onSubmit="{{onSend}}" style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px">
@@ -524,9 +538,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FE6F49","options":["#FE6F49","#FFD2C8"]},"$preview":{"width":1440,"height":7530}}'>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FE6F49","options":["#FE6F49","#FFD2C8"]},"$preview":{"width":1440,"height":7710}}'>
 class Component extends DCLogic {
   componentDidMount() {
+    this.rdxMounted = true; this.startRdx();
     try { if (this.vid && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.vid.removeAttribute('autoplay'); this.vid.pause(); this.setState({ vidPaused: true }); } } catch (e) {}
     // header: subtle shadow once the page scrolls under it
     this.hdr = document.querySelector('.hdr');
@@ -567,6 +582,24 @@ class Component extends DCLogic {
       this.raf = requestAnimationFrame(tick);
     };
     this.kick = () => { if (!this.running) { this.running = true; this.last = performance.now(); this.raf = requestAnimationFrame(tick); } };
+  }
+  startRdx() {
+    const box = this.rdxEl; if (!box || box.dataset.on) return;
+    box.dataset.on = '1';
+    const words = ['istituzioni', 'aziende', 'professionisti', 'associazioni', 'candidati'];
+    let i = 0;
+    const put = (cls) => { const e = document.createElement('span'); e.className = 'rw ' + cls; e.textContent = words[i]; box.appendChild(e); return e; };
+    let cur = put('');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    const tick = () => {
+      if (document.hidden) return;
+      const old = cur; old.classList.remove('in'); old.classList.add('out');
+      setTimeout(() => old.remove(), 600);
+      i = (i + 1) % words.length; cur = put('in');
+    };
+    const run = (on) => { clearInterval(this.rdxT); if (on) this.rdxT = setInterval(tick, 2400); };
+    if (window.IntersectionObserver) { this.rdxIO = new IntersectionObserver((es) => run(es[es.length - 1].isIntersecting)); this.rdxIO.observe(box); } else run(true);
   }
   initStack() {
     // Home a schede: ogni sezione è una scheda che sale, si appoggia appena inclinata e si ferma
@@ -667,6 +700,7 @@ class Component extends DCLogic {
     layout(); measure(); cards.forEach((c, i) => { cur[i].e = st[i].e; cur[i].p = st[i].p; }); kick();
   }
   componentWillUnmount() {
+    clearInterval(this.rdxT); if (this.rdxIO) this.rdxIO.disconnect();
     window.removeEventListener('scroll', this.onStk);
     window.removeEventListener('resize', this.onWinR);
     if (this.stkRO) this.stkRO.disconnect();
@@ -819,7 +853,7 @@ class Component extends DCLogic {
         .then(() => { this.sending = false; f.reset(); this.setState({ sending: false, sent: true, failed: false, sentName: who }); })
         .catch(() => { this.sending = false; this.setState({ sending: false, failed: true }); });
     };
-    return { onSend, sent: !!(this.state && this.state.sent), failed: !!(this.state && this.state.failed), btnLabel: (this.state && this.state.sending) ? 'Invio in corso…' : 'Invia', sentName: (this.state && this.state.sentName) || '', curRef: (el) => { this.cur = el; }, ldRef: (el) => { this.ldSvg = el; }, vidRef: (el) => { this.vid = el; }, vidPlaying: !(this.state && this.state.vidPaused), vidPaused: !!(this.state && this.state.vidPaused), vidLabel: (this.state && this.state.vidPaused) ? 'Riproduci il video' : 'Metti in pausa il video', toggleVideo: () => { const v = this.vid; if (!v) return; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); this.setState({ vidPaused: false }); } else { v.pause(); this.setState({ vidPaused: true }); } }, skipLoader: () => { if (this.ldExit) this.ldExit(true); else { clearTimeout(this.ldT); this.setState({ ldDone: true }); } }, showLoader, rootCls: this.ldOn ? 'ld' : '', clients, accent: this.props.accent ?? '#FE6F49', services: svc, ropes };
+    return { onSend, sent: !!(this.state && this.state.sent), failed: !!(this.state && this.state.failed), btnLabel: (this.state && this.state.sending) ? 'Invio in corso…' : 'Invia', sentName: (this.state && this.state.sentName) || '', curRef: (el) => { this.cur = el; }, ldRef: (el) => { this.ldSvg = el; }, vidRef: (el) => { this.vid = el; }, rdxRef: (el) => { if (el) { this.rdxEl = el; if (this.rdxMounted) this.startRdx(); } }, vidPlaying: !(this.state && this.state.vidPaused), vidPaused: !!(this.state && this.state.vidPaused), vidLabel: (this.state && this.state.vidPaused) ? 'Riproduci il video' : 'Metti in pausa il video', toggleVideo: () => { const v = this.vid; if (!v) return; if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); this.setState({ vidPaused: false }); } else { v.pause(); this.setState({ vidPaused: true }); } }, skipLoader: () => { if (this.ldExit) this.ldExit(true); else { clearTimeout(this.ldT); this.setState({ ldDone: true }); } }, showLoader, rootCls: this.ldOn ? 'ld' : '', clients, accent: this.props.accent ?? '#FE6F49', services: svc, ropes };
   }
 }
 </script>
