@@ -47,14 +47,7 @@
 <h2>KLEO</h2>
 <p>01 — Chi siamo</p>
 <p>Affianchiamo istituzioni, aziende, professionisti, associazioni e candidati con comunicazione integrata, visione chiara e contenuti strategici.</p>
-<p>Affianchiamo</p>
-<p>istituzioni</p>
-<p>comunicazione</p>
-<p>integrata,</p>
-<p>visione</p>
-<p>chiara</p>
-<p>contenuti</p>
-<p>strategici.</p>
+<p>Affianchiamo istituzionicon comunicazione integrata, visione chiara e contenuti strategici.</p>
 <p>Collaboriamo con aziende, studi professionali, istituzioni e figure politiche nella costruzione di una presenza autorevole, coerente e riconoscibile, sia online che offline. La specializzazione nella comunicazione politica e istituzionale è uno dei principali elementi distintivi di Kleo.</p>
 <p>Con sede a Roma e Assisi, il team unisce esperienze maturate in campagne elettorali, redazioni giornalistiche, studi di design e agenzie digitali. Background differenti, un approccio condiviso: comunicazione concreta, credibile, capace di produrre risultati reali.</p>
 <h2>SERVIZI</h2>
@@ -200,22 +193,21 @@ a:hover{opacity:.7}
 @media (prefers-reduced-motion:reduce){.tangle,.pdot,.rd{animation:none!important}.rd{stroke-dashoffset:0}.pdot{transform:scale(0)}}
 .w{display:inline-block;background:linear-gradient(var(--ac),var(--ac)) 0 90%/0% 36% no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
 .w:hover{background-size:100% 36%;transform:translateY(-4px) rotate(-1.5deg)}
-/* Chi siamo: parola che ruota come un Rolodex (la vecchia si ribalta all'indietro, la nuova sale dal basso) */
-.rdx{display:inline-block;position:relative;perspective:600px;text-align:left;vertical-align:bottom;color:var(--ac);min-height:1.08em}
-.rdx .rw{display:inline-block;white-space:nowrap;transform-style:preserve-3d;backface-visibility:hidden}
-.rdx .rw.out{position:absolute;left:0;top:0;transform-origin:50% 0;animation:rdxOut .55s cubic-bezier(.5,0,.75,0) forwards}
-.rdx .rw.in{transform-origin:50% 100%;animation:rdxIn .6s cubic-bezier(.2,.8,.25,1) both}
-@keyframes rdxOut{to{transform:rotateX(90deg);opacity:0}}
-@keyframes rdxIn{from{transform:rotateX(-90deg);opacity:0}to{transform:none;opacity:1}}
+/* Chi siamo: unica animazione del box. La parola gira come un tamburo (Rolodex):
+   la vecchia si ribalta all'indietro, la nuova sale dal basso, sullo stesso asse dietro il testo */
+.about h2,.about .d{animation:none!important}
+.rdx{display:inline-block;position:relative;perspective:1100px;perspective-origin:50% 50%;text-align:left;vertical-align:bottom;color:var(--ac);min-height:1.08em}
+.rdx .rw{display:inline-block;white-space:nowrap;transform-origin:50% 50% -.45em;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.rdx .rw.out{position:absolute;left:0;top:0;animation:rdxOut 1.05s cubic-bezier(.76,0,.24,1) forwards}
+.rdx .rw.in{animation:rdxIn 1.05s cubic-bezier(.76,0,.24,1) both}
+@keyframes rdxOut{0%{transform:rotateX(0);opacity:1;filter:blur(0)}60%{opacity:.35}100%{transform:rotateX(92deg);opacity:0;filter:blur(2px)}}
+@keyframes rdxIn{0%{transform:rotateX(-92deg);opacity:0;filter:blur(2px)}40%{opacity:.65}100%{transform:rotateX(0);opacity:1;filter:blur(0)}}
 .ab-l2{display:block}
 @media (max-width:640px){.chd{flex-direction:column;align-items:flex-start!important;gap:14px!important;margin-bottom:36px!important}}
 @media (max-width:900px){.ab-sp{display:none}}
 @media (max-width:640px){.rdx{display:block}}
 @media (prefers-reduced-motion:reduce){.rdx .rw.out{display:none}.rdx .rw.in{animation:none}}
-.about .ab-lb::after{content:"";display:block;height:2px;background:#000000;width:84px;margin-top:12px;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.about:hover .ab-lb::after{transform:none}
 .sec{transition:color .5s}
-.about:hover .sec{color:#000000!important}
 .cur{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
 .cur.vis{opacity:1}
 .dot{display:block;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ac);border:2px solid #FCF7F4;box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s}
@@ -247,9 +239,6 @@ footer{padding-top:56px!important}
 .row.tap svg{transform:translateX(-14px)}
 .row.tap .l1 .ch{transform:translateY(-100%)}
 .row.tap .l2 .ch{transform:none}
-.about.tap .w{background-size:100% 36%}
-.about.tap .ab-lb::after{transform:none}
-.about.tap .sec{color:#000000!important}
 
 /* --- loader: un solo movimento continuo (pilotato da JS con Web Animations) --- */
 .kl-load{position:fixed;inset:0;z-index:10000;background:#FCF7F4;display:flex;align-items:center;justify-content:center;cursor:pointer;will-change:transform;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
@@ -418,7 +407,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
   <div style="display:flex;flex-wrap:wrap;gap:32px 64px">
   <div class="ab-sp" style="flex:1 1 220px;min-width:0"></div>
   <div style="flex:3 1 560px;min-width:0">
-    <p class="d ab-lead" style="margin: 0 0 40px; font-size: clamp(28px,3.4vw,48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; font-family: Open Sauce One"><span class="vh">Affianchiamo istituzioni, aziende, professionisti, associazioni e candidati con comunicazione integrata, visione chiara e contenuti strategici.</span><span aria-hidden="true"><span class="w">Affianchiamo</span> <span class="rdx" ref="{{rdxRef}}"></span><span class="ab-l2"><span class="w">con</span> <span class="w">comunicazione</span> <span class="w">integrata,</span> <span class="w">visione</span> <span class="w">chiara</span> <span class="w">e</span> <span class="w">contenuti</span> <span class="w">strategici.</span></span></span></p>
+    <p class="d ab-lead" style="margin: 0 0 40px; font-size: clamp(28px,3.4vw,48px); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; font-family: Open Sauce One"><span class="vh">Affianchiamo istituzioni, aziende, professionisti, associazioni e candidati con comunicazione integrata, visione chiara e contenuti strategici.</span><span aria-hidden="true">Affianchiamo <span class="rdx" ref="{{rdxRef}}"></span><span class="ab-l2">con comunicazione integrata, visione chiara e contenuti strategici.</span></span></p>
     <div class="sec" style="display:flex;flex-wrap:wrap;gap:32px 48px;font-size:18px;line-height:1.55;color:#000000">
       <p style="margin:0;flex:1 1 320px">Collaboriamo con aziende, studi professionali, istituzioni e figure politiche nella costruzione di una presenza autorevole, coerente e riconoscibile, sia online che offline. La specializzazione nella comunicazione politica e istituzionale è uno dei principali elementi distintivi di Kleo.</p>
       <p style="margin:0;flex:1 1 320px">Con sede a Roma e Assisi, il team unisce esperienze maturate in campagne elettorali, redazioni giornalistiche, studi di design e agenzie digitali. Background differenti, un approccio condiviso: comunicazione concreta, credibile, capace di produrre risultati reali.</p>
@@ -595,10 +584,10 @@ class Component extends DCLogic {
     const tick = () => {
       if (document.hidden) return;
       const old = cur; old.classList.remove('in'); old.classList.add('out');
-      setTimeout(() => old.remove(), 600);
+      setTimeout(() => old.remove(), 1100);
       i = (i + 1) % words.length; cur = put('in');
     };
-    const run = (on) => { clearInterval(this.rdxT); if (on) this.rdxT = setInterval(tick, 2400); };
+    const run = (on) => { clearInterval(this.rdxT); if (on) this.rdxT = setInterval(tick, 3000); };
     if (window.IntersectionObserver) { this.rdxIO = new IntersectionObserver((es) => run(es[es.length - 1].isIntersecting)); this.rdxIO.observe(box); } else run(true);
   }
   initStack() {
