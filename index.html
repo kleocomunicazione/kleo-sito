@@ -198,8 +198,8 @@ a:hover{opacity:.7}
 .about h2,.about .d{animation:none!important}
 .rdx{display:inline-block;position:relative;perspective:1100px;perspective-origin:50% 50%;text-align:left;vertical-align:bottom;color:var(--ac);min-height:1.08em}
 .rdx .rw{display:inline-block;white-space:nowrap;transform-origin:50% 50% -.45em;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
-.rdx .rw.out{position:absolute;left:0;top:0;animation:rdxOut .85s cubic-bezier(.76,0,.24,1) forwards}
-.rdx .rw.in{animation:rdxIn .85s cubic-bezier(.76,0,.24,1) both}
+.rdx .rw.out{position:absolute;left:0;top:0;animation:rdxOut .6s cubic-bezier(.76,0,.24,1) forwards}
+.rdx .rw.in{animation:rdxIn .6s cubic-bezier(.76,0,.24,1) both}
 @keyframes rdxOut{0%{transform:rotateX(0);opacity:1;filter:blur(0)}60%{opacity:.35}100%{transform:rotateX(92deg);opacity:0;filter:blur(2px)}}
 @keyframes rdxIn{0%{transform:rotateX(-92deg);opacity:0;filter:blur(2px)}40%{opacity:.65}100%{transform:rotateX(0);opacity:1;filter:blur(0)}}
 .ab-l2{display:block}
@@ -584,10 +584,10 @@ class Component extends DCLogic {
     const tick = () => {
       if (document.hidden) return;
       const old = cur; old.classList.remove('in'); old.classList.add('out');
-      setTimeout(() => old.remove(), 900);
+      setTimeout(() => old.remove(), 650);
       i = (i + 1) % words.length; cur = put('in');
     };
-    const run = (on) => { clearInterval(this.rdxT); if (on) this.rdxT = setInterval(tick, 2000); };
+    const run = (on) => { clearInterval(this.rdxT); if (on) this.rdxT = setInterval(tick, 1000); };
     if (window.IntersectionObserver) { this.rdxIO = new IntersectionObserver((es) => run(es[es.length - 1].isIntersecting)); this.rdxIO.observe(box); } else run(true);
   }
   initStack() {
